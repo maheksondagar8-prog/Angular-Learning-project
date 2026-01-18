@@ -1,0 +1,765 @@
+<section class="p-3 bg-lightWhite">
+
+    <div class="d-flex justify-content-end mb-4 mt-3">
+        <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2" (click)="addinstitute()">Add Institute</button>
+    </div>
+
+    <div class="container-fluid mt-2 br-10 bg-White p-3">
+            
+            <div class="input-with-dropdown border h-30 mb-3 br-3">
+                <span class="p-input-icon-left">
+                    <i class="pi pi-search"></i>
+                </span>
+                
+                <input pInputText type="text" placeholder="Search by applicant">
+
+                <p-dropdown [options]="Status" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="Status"></p-dropdown>
+                <p-dropdown [options]="Job" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="Job"></p-dropdown>
+                <p-dropdown [options]="city" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="City"></p-dropdown>
+                <p-dropdown [options]="Applied" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="Applied Date"></p-dropdown>
+                <p-dropdown [options]="Modified" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar me-2" placeholder="Modified Date"></p-dropdown>
+
+
+                <i class="pi pi-times text-White bg-Orange p-1 br-30 me-2 times"></i>
+
+            </div>
+
+            <div class="table-paginator">
+                <p-table [value]="array1">
+    
+    
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="ft-14 text-Black f-muli-bold">Institution Name</th>
+                            <th class="ft-14 text-Black f-muli-bold">Placement Officer</th>
+                            <th class="ft-14 text-Black f-muli-bold">Contact</th>
+                            <th class="ft-14 text-Black f-muli-bold">Location</th>
+                            <th class="ft-14 text-Black f-muli-bold">Engagement Date</th>
+                            <th class="ft-14 text-Black f-muli-bold">Comments</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-product let-rowData>
+                        <tr (click)="showBasicDialog(rowData.InstitutionName)">
+                            <td class="ft-14 text-Gray">
+                                <ng-container>
+                                    <i class="fa-solid fa-building-columns text-Gray bg-lightOrange p-2 br-30 icon "></i>
+                                </ng-container>
+                                {{product.InstitutionName}}
+                            </td>
+                            <td class="ft-14 texy-Gray">
+                                <img [src]="product.image" alt="Image" style="width: 20px; height: 20px;" class="me-1">
+                                {{product.PlacementOfficer}}</td>
+                            <td class="ft-14 text-Gray">{{product.contact}}</td>
+                            <td class="ft-14 text-Gray">{{product.Location}}</td>
+                            <td class="ft-14 text-Gray">{{product.Engagementdate}}</td>
+                            <td class="ft-14 text-Gray">
+                                <i class="fa-solid fa-comment bg-lightOrange text-Orange br-30 p-2 icon"></i>
+                                {{product.Comments}}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+    </div>
+</section>
+
+<p-dialog position="right"  [(visible)]="displayBasic" [style]="{ 'width': '50%', 'height': '100%' }"  (onHide)="closeBasicDialog() " class="custome-dialog">
+    
+    <ng-template pTemplate="header" class="bg-lightWhite">
+        <div>
+            <i class="fa-solid fa-building-columns text-Gray bg-lightOrange p-2 br-30 icon"></i>
+            <span class="ft-14 f-muli-SemiBold text-Gray p-1">Central University of Gujarat</span>
+        </div>
+    </ng-template>
+
+    <div class="container-fluid">
+        
+        <div class="custome-accordion mb-3 mt-2">
+    
+            <div class="d-flex align-items-baseline">
+                <p-button [icon]="activeState[0] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(0)" styleClass="p-button-text" label="Information">   
+                </p-button>
+                
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[0]">
+    
+                    <div class="ms-4">
+                        
+                        <div class="row">
+                           <div class="col-6">
+                                <div class="mb-2">
+                                        <div class="ft-14 text-Black f-muli-bold">Institution Name
+                                            <span class="text-Orange">*</span>
+                                        </div>
+                                        <div class="ft-14 text-Gray">Central University of Gujarat</div>
+                                </div>
+                           </div>
+    
+                           <div class="col-6">
+                                <div class="mb-4">
+                                    <div class="ft-14 text-Black f-muli-bold me-3">Placement Officer
+                                        <span class="text-Orange">*</span>
+                                    </div>
+                                    <div class="ft-14 text-Gray">
+                                        <img src="../../assets/Images/Ellipse 195.png">
+                                        Ajay Mathasuriya
+                                    </div>
+                                </div>
+
+                           </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6">
+                                 <div class="mb-2">
+                                         <div class="ft-14 text-Black f-muli-bold">Contact
+                                             <span class="text-Orange">*</span>
+                                         </div>
+                                         <div class="ft-14 text-Gray">+79 22233455</div>
+                                 </div>
+                            </div>
+     
+                            <div class="col-6">
+                                 <div class="mb-4">
+                                     <div class="ft-14 text-Black f-muli-bold me-3">Location
+                                         <span class="text-Orange">*</span>
+                                     </div>
+                                     <div class="ft-14 text-Gray">Gandhinagar</div>
+                                 </div>
+ 
+                            </div>
+                         </div>
+
+                         <div class="d-flex justify-content-end mb-2 mt-3">
+                            <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2">Save</button>
+                            <button class="btn btn-custom btn-gray ft-14 f-muli-SemiBold">Cancel</button>
+                        </div>
+                    </div>
+    
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+    
+        <div class="custome-accordion mb-3">
+    
+            <div class="d-flex justify-content-between">
+                <div class="d-flex align-items-baseline">
+        
+                    <p-button [icon]="activeState[1] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(1)" styleClass="p-button-text" label="Jobs"></p-button>
+                    
+                </div>
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[1]">
+    
+                    <div class="mb-2 ms-4">
+                    
+                        <div class="row">
+                            <div class="col-6">
+                                 <div class="mb-2">
+                                         <div class="ft-14 text-Black f-muli-bold">Job Title
+                                             <span class="text-Orange">*</span>
+                                         </div>
+                                         <div class="ft-14 text-Gray">UX Developer</div>
+                                 </div>
+                            </div>
+     
+                            <div class="col-6">
+                                 <div class="mb-4">
+                                     <div class="ft-14 text-Black f-muli-bold me-3">Students
+                                         <span class="text-Orange">*</span>
+                                     </div>
+                                     <div class="ft-14 text-Gray">30</div>
+                                 </div>
+ 
+                            </div>
+                        </div>
+                        <div>
+                            <span class="ft-14 text-Black f-muli-bold">Skills  <span class="text-Orange">*</span></span>
+                        </div>
+
+                        <div class="d-flex">
+                            <div>
+                                <i class="pi pi-star-fill pi-2xs bg-lightOrange text-Orange p-2 mt-2 br-3"></i>
+                            </div>
+                            <div class="mb-2 d-flex flexcolumn">
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Creative Suite</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Illustrator</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Photoshop</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                     
+                        <div class="mb-2 d-flex flexcolumn ms-4">
+                            <div class="d-flex ms-3">
+                                <div>
+                                    <span class="ft-12 f-muli-SemiBold text-Gray me-3">Figma</span>
+                                    <div class="d-flex">
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                </div>
+                            </div>
+                            <div class="d-flex ms-3">
+                                <div>
+                                    <span class="ft-12 f-muli-SemiBold text-Gray me-3">SaaS Product</span>
+                                    <div class="d-flex">
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                </div>
+                            </div>
+                            <div class="d-flex ms-3">
+                                <div>
+                                    <span class="ft-12 f-muli-SemiBold text-Gray me-3">Mobile App Design</span>
+                                    <div class="d-flex">
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                </div>
+                            </div>
+                    </div>
+                       
+
+                         <div class="d-flex justify-content-end mb-2 mt-3">
+                            <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2">Assign Job</button>
+                            <button class="btn btn-custom btn-gray ft-14 f-muli-SemiBold">Cancel</button>
+                        </div>
+                    </div> 
+                    
+                
+    
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+    
+    
+    
+        <div class="custome-accordion mb-3">
+    
+            <div class="d-flex justify-content-between">
+                <div class="d-flex align-items-baseline">
+                    <p-button [icon]="activeState[2] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(2)" styleClass="p-button-text" label="Comment">   
+                    </p-button>
+                    
+                </div>
+    
+                <div class="d-flex justify-content-end mb-4">
+                    <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2">Add Comment</button>
+                </div>
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[2]">
+    
+    
+                    <div class="ms-4">
+    
+                        <div>
+                            <div class="d-flex mb-2 gap-1">
+                                <img src="../../assets/Images/Ellipse 177.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                <span class="ft-14 f-muli-bold text-Black">Komal Kumari</span>
+                            </div>
+    
+                            <div class="d-flex justify-content-between ms-4 mb-2">
+                                <p class="ft-14 text-Gray w-80">Good morning! This is Komal from Evision IT Solution. I’m reaching out to discuss potential collaborations
+                                    with your collage.</p>
+                                <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                            </div>
+    
+                        </div>
+    
+                        <div>
+                            <div class="d-flex mb-2 gap-1">
+                                <img src="../../assets/Images/Ellipse 195.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                <span class="ft-14 f-muli-bold text-Black">Ajay Mathasuriya</span>
+                            </div> 
+    
+                        
+                            <div class="d-flex justify-content-between ms-4 mb-2">
+                                <p class="ft-14 text-Gray w-80">Good morning, Komal! This is Ajay from Central University of Gujarat. We’re always interested in partnerships
+                                    that benefit our students. What kind of collaborations are you thinking about?</p> 
+                                <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                            </div>
+    
+                        </div>
+    
+                        <div>
+                            <div class="d-flex mb-2 gap-1">
+                                <img src="../../assets/Images/Ellipse 177.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                <span class="ft-14 f-muli-bold text-Black">Komal Kumari</span>
+                            </div>  
+    
+                            <div class="d-flex justify-content-between ms-4 mb-2">
+                                <p class="ft-14 text-Gray w-80">We specialize in software development and IT services. We’ve been looking to offer internship opportunities to
+                                    your computer science students. It would provide them with practical experience and a chance to work on real project.</p>
+                                <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                            </div> 
+                            
+                        </div>  
+    
+                        <div>
+                            <div class="d-flex mb-2 gap-1">
+                                <img src="../../assets/Images/Ellipse 195.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                <span class="ft-14 f-muli-bold text-Black">Ajay Mathasuriya</span>
+                            </div> 
+        
+                            <div class="d-flex justify-content-between ms-4 mb-2">
+                                <p class="ft-14 text-Gray w-80">That sounds fantastic, Our students are always eager for hands-on-experience. Could you provide more details
+                                    on the duration and requirements for these internships?</p>
+                                <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                            </div>   
+                            
+                        </div>    
+        
+                        <div>
+                            <div class="d-flex mb-2 gap-1">
+                                <img src="../../assets/Images/Ellipse 177.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                <span class="ft-14 f-muli-bold text-Black">Komal Kumari</span>
+                            </div> 
+        
+                            <div class="d-flex justify-content-between ms-4 mb-2">
+                                <p class="ft-14 text-Gray w-80">Of course. We’ve thinking of a 6-month internship program during the summer break. Students would work
+                                    closely with our development team, learning about software design, coding, and project management. We do
+                                    require students to have a solid understanding of programming language like Angular and Microsoft .Net.</p>
+                                <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                            </div>     
+                            
+                        </div>      
+                        
+                        <div>
+                            <div class="d-flex mb-2 gap-1">
+                                <img src="../../assets/Images/Ellipse 195.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                <span class="ft-14 f-muli-bold text-Black">Ajay Mathasuriya</span>
+                            </div> 
+            
+                            <div class="d-flex justify-content-between ms-4">
+                                <p class="ft-14 text-Gray w-80">That sounds like a great learning opportunity. Many of our students have those skills from their coursework.
+                                    How many interns are you looking to take on?</p> 
+                                <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                            </div> 
+                            
+                        </div>    
+                    </div>
+    
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+    </div>
+
+    
+
+</p-dialog>
+
+<p-dialog position="right"  [(visible)]="addinstitutedata" [style]="{ 'width': '50%', 'height': '100%' }"  (onHide)="closeaddinstituteDialog() " class="custome-dialog">
+    
+    <ng-template pTemplate="header" class="bg-lightWhite">
+        <div>
+            <span class="ft-14 f-muli-SemiBold text-Gray p-1">Add Institute</span>
+        </div>
+    </ng-template>
+
+    <div class="container-fluid">
+        
+        <div class="custome-accordion mb-3 mt-2">
+    
+            <div class="d-flex align-items-baseline">
+                <p-button [icon]="activeState[0] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(0)" styleClass="p-button-text" label="Information">   
+                </p-button>
+                
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[0]">
+    
+                    <div class="ms-4">
+                        
+                        <div class="row">
+                           <div class="col-6">
+                                <div class="mb-2">
+                                        <div class="ft-14 text-Black f-muli-bold">Institution Name
+                                            <span class="text-Orange">*</span>
+                                        </div>
+                                        <div class="mb-2">
+                                            <input pInputText type="text" placeholder="Kadi Sarva Vishwa Vidyalaya" class="w-100 h-30 br-3">
+                                        </div>
+                                </div>
+                           </div>
+    
+                           <div class="col-6">
+                                <div class="mb-4">
+                                    <div class="ft-14 text-Black f-muli-bold me-3">Placement Officer
+                                        <span class="text-Orange">*</span>
+                                    </div>
+                                    <div class="input-wrapper">
+                                        <input pInputText type="text" placeholder="Saurabh Patel" class="w-100 h-30 br-3">
+                                        <img src="../../assets/Images/Ellipse 195 (2).png">
+                                      </div>
+                                </div>
+
+                           </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6">
+                                 <div class="mb-2">
+                                         <div class="ft-14 text-Black f-muli-bold">Contact
+                                             <span class="text-Orange">*</span>
+                                         </div>
+                                         <div class="mb-2">
+                                            <input pInputText type="text" placeholder="+79 22233499" class="w-100 h-30 br-3">
+                                        </div>
+                                 </div>
+                            </div>
+     
+                            <div class="col-6">
+                                 <div class="mb-4">
+                                     <div class="ft-14 text-Black f-muli-bold me-3">Location
+                                         <span class="text-Orange">*</span>
+                                     </div>
+                                     <div class="mb-2">
+                                        <input pInputText type="text" placeholder="Gandhinagar" class="w-100 h-30 br-3">
+                                    </div>
+                                 </div>
+ 
+                            </div>
+                         </div>
+
+                         <div class="d-flex justify-content-end mb-2 mt-3">
+                            <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2">Save</button>
+                            <button class="btn btn-custom btn-gray ft-14 f-muli-SemiBold">Cancel</button>
+                        </div>
+                    </div>
+    
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+    
+        <div class="custome-accordion mb-3">
+    
+            <div class="d-flex justify-content-between">
+                <div class="d-flex align-items-baseline">
+        
+                    <p-button [icon]="activeState[1] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(1)" styleClass="p-button-text" label="Jobs"></p-button>
+                    
+                </div>
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[1]">
+    
+                    <div class="mb-2 ms-4">
+                    
+                        <div class="row">
+                            <div class="col-6">
+                                 <div class="mb-2">
+                                         <div class="ft-14 text-Black f-muli-bold">Job Title
+                                             <span class="text-Orange">*</span>
+                                         </div>
+                                         <div class="mb-2">
+                                            <input pInputText type="text" placeholder="Azure Developer" class="w-100 h-30 br-3">
+                                        </div>
+                                 </div>
+                            </div>
+     
+                            <div class="col-6">
+                                 <div class="mb-4">
+                                     <div class="ft-14 text-Black f-muli-bold me-3">Students
+                                         <span class="text-Orange">*</span>
+                                     </div>
+                                     <div class="mb-2">
+                                        <input pInputText type="text" placeholder="60" class="w-100 h-30 br-3">
+                                    </div>
+                                 </div>
+ 
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="ft-14 text-Black f-muli-bold">Skills  <span class="text-Orange">*</span></span>
+                        </div>
+
+                        <div class="d-flex">
+                            <div>
+                                <i class="pi pi-star-fill pi-2xs bg-lightOrange text-Orange p-2 mt-2 br-3"></i>
+                            </div>
+                            <div class="mb-2 d-flex flexcolumn">
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Creative Suite</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Illustrator</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Photoshop</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                     
+                        <div class="mb-2 d-flex flexcolumn ms-4">
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Figma</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">SaaS Product</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Mobile App Design</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <i class="fa-solid fa-plus text-Orange plus-icons"></i>
+                            <span class="ft-14 text-Orange f-muli-SemiBold">Suggest multiple jobs</span>
+                        </div>
+
+                         <div class="d-flex justify-content-end mb-2 mt-3">
+                            <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2">Assign Job</button>
+                            <button class="btn btn-custom btn-gray ft-14 f-muli-SemiBold">Cancel</button>
+                        </div>
+                    </div> 
+                    
+                
+    
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+    
+    
+    
+        <div class="custome-accordion mb-3">
+    
+            <div class="d-flex justify-content-between">
+                <div class="d-flex align-items-baseline">
+                    <p-button [icon]="activeState[2] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(2)" styleClass="p-button-text" label="Comment">   
+                    </p-button>
+                    
+                </div>
+    
+                <div class="d-flex justify-content-end mb-4">
+                    <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2">Add Comment</button>
+                </div>
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[2]">
+
+    
+                    <div class="ms-4">
+    
+                        <div>
+                            <div class="d-flex mb-2 gap-1">
+                                <img src="../../assets/Images/Ellipse 195.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                <span class="ft-14 f-muli-bold text-Black">Ajay Mathasuriya</span>
+                            </div> 
+    
+                        
+                            <div class="d-flex justify-content-between ms-4 mb-2">
+                                <p class="ft-14 text-Gray w-80">Good morning, Komal! This is Ajay from Central University of Gujarat. We’re always interested in partnerships
+                                    that benefit our students. What kind of collaborations are you thinking about?</p> 
+                                <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                            </div>
+    
+                        </div>
+    
+                        <div>
+                            <div class="d-flex mb-2 gap-1">
+                                <img src="../../assets/Images/Ellipse 177.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                <span class="ft-14 f-muli-bold text-Black">Komal Kumari</span>
+                            </div>  
+    
+                            <div class="d-flex justify-content-between ms-4 mb-2">
+                                <p class="ft-14 text-Gray w-80">We specialize in software development and IT services. We’ve been looking to offer internship opportunities to
+                                    your computer science students. It would provide them with practical experience and a chance to work on real project.</p>
+                                <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                            </div> 
+                            
+                        </div>  
+    
+                        <div>
+                            <div class="d-flex mb-2 gap-1">
+                                <img src="../../assets/Images/Ellipse 195.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                <span class="ft-14 f-muli-bold text-Black">Ajay Mathasuriya</span>
+                            </div> 
+        
+                            <div class="d-flex justify-content-between ms-4 mb-2">
+                                <p class="ft-14 text-Gray w-80">That sounds fantastic, Our students are always eager for hands-on-experience. Could you provide more details
+                                    on the duration and requirements for these internships?</p>
+                                <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                            </div>   
+                            
+                        </div>    
+        
+                        <div>
+                            <div class="d-flex mb-2 gap-1">
+                                <img src="../../assets/Images/Ellipse 177.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                <span class="ft-14 f-muli-bold text-Black">Komal Kumari</span>
+                            </div> 
+        
+                            <div class="d-flex justify-content-between ms-4 mb-2">
+                                <p class="ft-14 text-Gray w-80">Of course. We’ve thinking of a 6-month internship program during the summer break. Students would work
+                                    closely with our development team, learning about software design, coding, and project management. We do
+                                    require students to have a solid understanding of programming language like Angular and Microsoft .Net.</p>
+                                <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                            </div>     
+                            
+                        </div>      
+                        
+                        <div>
+                            <div class="d-flex mb-2 gap-1">
+                                <img src="../../assets/Images/Ellipse 195.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                <span class="ft-14 f-muli-bold text-Black">Ajay Mathasuriya</span>
+                            </div> 
+            
+                            <div class="d-flex justify-content-between ms-4">
+                                <p class="ft-14 text-Gray w-80">That sounds like a great learning opportunity. Many of our students have those skills from their coursework.
+                                    How many interns are you looking to take on?</p> 
+                                <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                            </div> 
+                            
+                        </div>    
+                    </div>
+    
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+    </div>
+
+    
+
+</p-dialog>

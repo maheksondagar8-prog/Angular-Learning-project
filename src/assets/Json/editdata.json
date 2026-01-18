@@ -1,0 +1,32 @@
+[
+    {
+        "firstOrSecondHalf": 5,
+        "comment": "mumbai",
+        "startDate": "2024-12-26",
+        "startHFLeave": 3,
+        "endDate": "2024-12-27",
+        "endHFLeave": 1,
+        "leaveDays": 1.5,
+        "leaveTypeID": 67
+    },
+    {
+        "firstOrSecondHalf": 1,
+        "comment": "mumbai",
+        "startDate": "2024-12-26",
+        "startHFLeave": 3,
+        "endDate": "2024-12-27",
+        "endHFLeave": 1,
+        "leaveDays": 1.5,
+        "leaveTypeID": 67
+    },
+    {
+        "firstOrSecondHalf": 2,
+        "comment": "mumbai",
+        "startDate": "2024-12-26",
+        "startHFLeave": 3,
+        "endDate": "2024-12-27",
+        "endHFLeave": 1,
+        "leaveDays": 1.5,
+        "leaveTypeID": 67
+    }
+]

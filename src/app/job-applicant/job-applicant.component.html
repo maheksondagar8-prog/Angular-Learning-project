@@ -1,0 +1,1441 @@
+<section class="p-3 bg-lightWhite">
+
+    <div class="d-flex justify-content-end mb-4 mt-3">
+        <div class="d-flex me-2">
+            <button class="button-icon" (click)="selectSection(1)">
+                <i class="fa-solid fa-list me-1"></i>
+            </button>
+            <button class="button-icon" (click)="selectSection(2)">
+                <i class="fa fa-th me-1"></i> 
+            </button>
+        </div>
+        <div>
+           <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2" (click)="AddApplicant()">Add Applicant</button> 
+        </div>
+         <div>
+           <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2" (click)="DateModal()">Date</button> 
+        </div>
+        
+    </div>
+
+   
+    <div *ngIf="visibleSection === 1" class="container-fluid mt-2 br-10 bg-White p-3">
+                    
+            <div class="input-with-dropdown border h-30 mb-3 br-3">
+                    <span class="p-input-icon-left">
+                        <i class="pi pi-search"></i>
+                    </span>
+                        
+                    <input pInputText type="text" placeholder="Search by applicant">
+
+                        <p-dropdown [options]="Status" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="Status"></p-dropdown>
+                        <p-dropdown [options]="Job" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="Job"></p-dropdown>
+                        <p-dropdown [options]="city" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="City"></p-dropdown>
+                        <p-dropdown [options]="Applied" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="Applied Date"></p-dropdown>
+                        <p-dropdown [options]="Modified" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar me-2" placeholder="Modified Date"></p-dropdown>
+
+
+                    <i class="pi pi-times text-White bg-Orange p-1 br-30 me-2 times"></i>
+
+            </div>
+
+            <div class="table-paginator">
+                        <p-table [value]="array1">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th class="ft-14 text-Black f-muli-bold">Candidate Name</th>
+                                    <th class="ft-14 text-Black f-muli-bold">Contact</th>
+                                    <th class="ft-14 text-Black f-muli-bold">Applied Job</th>
+                                    <th class="ft-14 text-Black f-muli-bold">Applied Date</th>
+                                    <th class="ft-14 text-Black f-muli-bold">Years of Experience</th>
+                                    <th class="ft-14 text-Black f-muli-bold">Fit of Designation</th>
+                                    <th class="ft-14 text-Black f-muli-bold">Location</th>
+                                    <th class="ft-14 text-Black f-muli-bold">Skills</th>
+                                    <th class="ft-14 text-Black f-muli-bold">status</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-product let-rowData>
+                                <tr (click)="showBasicDialog(rowData.ApplicantName)">
+
+                                    <td class="ft-14 text-Gray"> 
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <img [src]="product.image" alt="Image" style="width: 20px; height: 20px;">
+                                            <div  class="ft-14 text-Gray">{{product.ApplicantName}}</div>
+                                        
+                                            <div>
+                                                <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                                <span class="text-yellow ft-14">(4.0)</span>
+                                            </div>
+                                            
+                                        </div>
+                                    
+                                    </td>
+                                    <td class="ft-14 text-Gray">
+                                        <div class="d-flex">
+                                            <div class="d-flex align-items-center me-1">
+                                                <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2"></i>
+                                            </div>
+                                            <div>
+                                                <div  class="ft-14 text-Gray">{{product.contact}}</div>
+                                                <div  class="ft-14 text-Gray">{{product.contact2}}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="ft-14 text-Gray"> {{product.AppliedJob}}</td>
+                                    <td class="ft-14 text-Gray"> {{product.AppliedDate}}</td>
+                                    <td class="ft-14 text-Gray"> {{product.YOE}}</td>
+                                    <td class="ft-14 text-Gray"> {{product.FitofDesignation}}</td>
+                                    <td class="ft-14 text-Gray"> {{product.Location}}</td>
+                                    <td class="ft-14 text-Gray"> {{product.skills}}</td>
+                                    <td class="ft-14 text-Gray" [style.color]="changecolor(rowData)"> {{product.status}}</td>
+                                
+                                </tr>
+                            </ng-template>
+                        </p-table>
+            </div>
+    </div>
+    
+
+  
+    <div *ngIf="visibleSection === 2" class="container-fluid mt-2 br-10 bg-lightWhite p-3">
+            <div class="input-with-dropdown border bg-White h-30 mb-3 br-3">
+                <span class="p-input-icon-left">
+                    <i class="pi pi-search"></i>
+                </span>
+                
+                <input pInputText type="text" placeholder="Search by applicant">
+
+                <p-dropdown [options]="Status" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="Status"></p-dropdown>
+                <p-dropdown [options]="Job" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="Job"></p-dropdown>
+                <p-dropdown [options]="city" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="City"></p-dropdown>
+                <p-dropdown [options]="Applied" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="Applied Date"></p-dropdown>
+                <p-dropdown [options]="Modified" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar me-2" placeholder="Modified Date"></p-dropdown>
+
+
+                <i class="pi pi-times text-White bg-Orange p-1 br-30 me-2 times"></i>
+
+            </div>
+        
+
+
+            <div class="row">
+                <div class="col-12 col-md-4 col-lg-2">
+                    <div class="br-3 bg-White p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="ft-14 f-muli-SemiBold text-skyblue">Applied</span>
+                            <div class="text-Orange bg-lightOrange ft-12 p-2 br-3">3</div>
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Aayushi Lad</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">aayushi.lad@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee UX Developer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Komal Kumari</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Ajay Padhiyar</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">ajay.padhiyar@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee QA Engineer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Komal Kumari</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Ansh Bhojak</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">ansh.bhojak@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee UX Developer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Komal Kumari</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 col-lg-2">
+                    <div class="br-3 bg-White p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="ft-14 f-muli-SemiBold text-MustardYellow">In Review</span>
+                            <div class="text-Orange bg-lightOrange ft-12 p-2 br-3">3</div>
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Darshan Parmar</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">darshan.parmar@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee QA Enginner</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Tarun Gupta</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Dev Chaudhary</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">dev.chaudhary@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee UX Developer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Tarun Gupta</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Dhwani Patel</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">dhwani.patel@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee UX Developer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Tarun Gupta</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 col-lg-2">
+                    <div class="br-3 bg-White p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="ft-14 f-muli-SemiBold text-Black">Interview</span>
+                            <div class="text-Orange bg-lightOrange ft-12 p-2 br-3">3</div>
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Harshit Soni</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">harshit.soni@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee QA Engineer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Dhagash Nayak</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Jagrut Dantani</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">jagrut.dantani@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee QA Engineer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Dhagash Nayak</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Piyush Desai</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">piyush.desai@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee UX Developer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Tejas Varsani</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 col-lg-2">
+                    <div class="br-3 bg-White p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="ft-14 f-muli-SemiBold text-skyblue">Offered</span>
+                            <div class="text-Orange bg-lightOrange ft-12 p-2 br-3">3</div>
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Jaykumar Sharma</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">jaykumar.sharma@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee Network Administrator</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Dhagash Nayak</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Mahek Sondagar</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">mahek.sondagar@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee UX Developer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Nirav Nayak</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Neer Jain</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">neer.jain@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee UX Developer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Dhagash Nayak</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 col-lg-2">
+                    <div class="br-3 bg-White p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="ft-14 f-muli-SemiBold texy-Green">Joining</span>
+                            <div class="text-Orange bg-lightOrange ft-12 p-2 br-3">3</div>
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Aayushi Lad</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">aayushi.lad@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee UX Developer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Manav Joshi</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Aayushi Lad</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">aayushi.lad@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee UX Developer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Manav Joshi</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Aayushi Lad</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">aayushi.lad@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee UX Developer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Manav Joshi</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 col-lg-2">
+                    <div class="br-3 bg-White p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="ft-14 f-muli-SemiBold text-red">Rejected</span>
+                            <div class="text-Orange bg-lightOrange ft-12 p-2 br-3">3</div>
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Aayushi Lad</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">aayushi.lad@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee UX Developer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Manav Joshi</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Aayushi Lad</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">aayushi.lad@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee UX Developer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Manav Joshi</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-lightWhite mb-2">
+
+                            <div class="d-flex justify-content-between mb-1 bottom-border p-2">
+                            <div class="d-flex gap-1 align-items-center">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray f-muli-SemiBold">Aayushi Lad</span>
+                            </div>
+                                <div>
+                                    <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                    <span class="text-yellow ft-14 f-muli-SemiBold">(4.0)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2">
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-envelope text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">aayushi.lad@gmail.com</span>
+                                </div>
+                                <div class="d-flex mb-1">
+                                    <div class="d-flex align-items-center me-1">
+                                        <i class="fa-solid fa-phone text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    </div>
+                                    <div>
+                                        <div class="ft-14 text-Gray">+919898979796</div>
+                                        <div class="ft-14 text-Gray">+919974589654</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-briefcase text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Trainee UX Developer</span>
+                                </div>
+                                <div class="d-flex gap-1 mb-1">
+                                    <i class="fa-solid fa-user text-Orange bg-lightOrange br-30 p-2 icons"></i>
+                                    <span class="ft-14 text-Gray">Manav Joshi</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+    
+    
+</section>
+
+<p-dialog position="right"  [(visible)]="displayBasic" [style]="{ 'width': '50%', 'height': '100%' }"  (onHide)="closeBasicDialog() " class="custome-dialog">
+    
+    <ng-template pTemplate="header" class="bg-lightWhite">
+        <div class="d-flex">
+            <div class="d-flex">
+                <img src="../../assets/Images/Ellipse 196.png">
+                <span class="ft-14 f-muli-SemiBold text-Gray p-1">Aayushi Lad</span>
+            </div>
+    
+            <!-- <div>
+                <span class="ft-12 text-Gray">Overall Rating:</span>
+                <i class="pi pi-star-fill text-yellow me-1"></i>
+                <i class="pi pi-star-fill text-yellow me-1"></i>
+                <i class="pi pi-star-fill text-yellow me-1"></i>
+                <i class="pi pi-star-fill text-yellow me-1"></i>
+                <i class="fa-regular fa-star text-yellow me-1"></i>
+                <span class="ft-12 text-yellow">(4.0)</span>
+            </div> -->
+        </div>
+    </ng-template>
+
+    <p-tabView class="verical-tabview">
+
+        <p-tabPanel header="Header I">
+            <ng-template pTemplate="header">
+                <div>
+                    <div class="d-flex justify-content-center ">
+                        <i class="fa-solid fa-user fa-lg text-Gray"></i>
+                    </div>
+                    <div class="f-muli-bold">Information</div>
+                </div>
+            </ng-template>
+
+            <div class="container-fluid">
+        
+                <div class="custome-accordion mb-3 mt-2">
+    
+                    <div class="d-flex align-items-baseline">
+                        <p-button [icon]="activeState[0] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(0)" styleClass="p-button-text" label="Information">   
+                        </p-button>
+                        
+                    </div>
+                    
+                    <p-accordion>
+                        <p-accordionTab  [(selected)]="activeState[0]">
+    
+                            <div class="ms-4">
+                                
+                                <div class="row">
+                                   <div class="col-6">
+                                        <div class="mb-2">
+                                                <div class="ft-14 text-Black f-muli-bold">Applicant Name
+                                                    <span class="text-Orange">*</span>
+                                                </div>
+                                                <div class="ft-14 text-Gray">Aayushi Lad</div>
+                                        </div>
+
+                                        <div class="mb-2">
+                                            <div class="ft-14 text-Black f-muli-bold">Contact Number 
+                                                <span class="text-Orange me-1">*</span>
+                                                <span class="ft-14 text-Gray">Enter comma separated contact.</span>
+                                            </div>
+                                            <div class="ft-14 text-Gray">+919898979796, +919974589654</div>
+                                        </div>
+                                        
+
+                                        <div class="mb-2">
+                                            <div class="ft-14 text-Black f-muli-bold">Applied Job
+                                                <span class="text-Orange">*</span>
+                                            </div>
+                                            <div class="ft-14 text-Gray">UX Developer</div>
+                                        </div>
+                                        
+
+                                        <div class="mb-2">
+                                            <div class="ft-14 text-Black f-muli-bold">Year of Experience
+                                                <span class="text-Orange">*</span>
+                                            </div>
+                                            <div class="ft-14 text-Gray">UX Developer</div>
+                                        </div>
+
+                                        <div class="mb-2">
+                                            <div class="ft-14 text-Black f-muli-bold">Fit of Designation
+                                                <span class="text-Orange">*</span>
+                                            </div>
+                                            <div class="ft-14 text-Gray">Associate UX Developer</div>
+                                        </div>
+
+                                        <div class="mb-2">
+                                            <div class="ft-14 text-Black f-muli-bold">City
+                                                <span class="text-Orange">*</span>
+                                            </div>
+                                            <div class="ft-14 text-Gray">Gandhinagar</div>
+                                        </div>
+
+                                        <div class="mb-2">
+                                            <div class="ft-14 text-Black f-muli-bold">State
+                                                <span class="text-Orange">*</span>
+                                            </div>
+                                            <div class="ft-14 text-Gray">Gujrat</div>
+                                        </div>
+
+                                        <div class="mb-2">
+                                            <div class="ft-14 text-Black f-muli-bold">Country
+                                                <span class="text-Orange">*</span>
+                                            </div>
+                                            <div class="ft-14 text-Gray">India</div>
+                                        </div>
+                                      
+                                   </div>
+
+                                   <div class="col-6">
+                                        <div class="d-flex mb-4">
+                                            <div class="ft-14 text-Black f-muli-bold me-3">Created By</div>
+                                            <div class="ft-14 text-Gray">
+                                                <img src="../../assets/Images/Ellipse 177.png">
+                                                Komal Kumari
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex mb-4">
+                                            <div class="ft-14 text-Black f-muli-bold me-3">Created On</div>
+                                            <div class="ft-14 text-Gray">
+                                                Thursday, 11 April 2024
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex mb-4">
+                                            <div class="ft-14 text-Black f-muli-bold me-3">Modified By</div>
+                                            <div class="ft-14 text-Gray">
+                                                <img src="../../assets/Images/Ellipse 195 (1).png">
+                                                Tejas Varsani
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex mb-4">
+                                            <div class="ft-14 text-Black f-muli-bold me-3">Modified On</div>
+                                            <div class="ft-14 text-Gray">
+                                                Thursday, 11 April 2024
+                                            </div>
+                                        </div>
+
+                                   </div>
+                                </div>
+                            </div>
+    
+                        </p-accordionTab>
+                    </p-accordion>
+                </div>
+    
+                <div class="custome-accordion mb-3">
+    
+                    <div class="d-flex justify-content-between">
+                        <div class="d-flex align-items-baseline">
+                
+                            <p-button [icon]="activeState[1] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(1)" styleClass="p-button-text" label="Attachment"></p-button>
+                            
+                        </div>
+
+                        <div class="d-flex justify-content-end mb-2">
+                            <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2">Upload File</button>
+                            <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold">Download All</button>
+                        </div>
+                    </div>
+                    
+                    <p-accordion>
+                        <p-accordionTab  [(selected)]="activeState[1]">
+    
+                            <p-tabView class="horizontal-tabview mb-2">
+
+                                <p-tabPanel>
+                                    <ng-template pTemplate="header">
+                                        <i class="text-number fa fa-th me-1"></i>
+                                        <span class="f-muli-bold me-2">Grid View</span>
+                                    </ng-template>
+                                </p-tabPanel>
+
+                                <p-tabPanel>
+                                    <ng-template pTemplate="header">
+                                        <i class="text-number fa-solid fa-list me-1"></i>
+                                        <span class="f-muli-bold me-2">List View</span>
+                                    </ng-template>
+                                </p-tabPanel>
+
+                            </p-tabView> 
+
+    
+                        </p-accordionTab>
+                    </p-accordion>
+                </div>
+    
+    
+    
+                <div class="custome-accordion mb-3">
+    
+                    <div class="d-flex justify-content-between">
+                        <div class="d-flex align-items-baseline">
+                            <p-button [icon]="activeState[2] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(2)" styleClass="p-button-text" label="Comment & Feedback">   
+                            </p-button>
+                            
+                        </div>
+
+                        <div class="d-flex justify-content-end mb-4">
+                            <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2">Add Comment</button>
+                            <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold">Feedback</button>
+                        </div>
+                    </div>
+                    
+                    <p-accordion>
+                        <p-accordionTab  [(selected)]="activeState[2]">
+    
+                            <p-tabView class="horizontal-tabview mb-2">
+                                <p-tabPanel header="HR"></p-tabPanel>
+                                <p-tabPanel header="Interviewer"></p-tabPanel>
+                                <p-tabPanel header="Applicant"></p-tabPanel>
+                            </p-tabView> 
+
+                            <div class="ms-4">
+
+                                <div>
+                                    <div class="d-flex mb-2 gap-1">
+                                        <img src="../../assets/Images/Ellipse 177.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                        <span class="ft-14 f-muli-bold text-Black">HR</span>
+                                    </div>
+        
+                                    <div class="d-flex justify-content-between ms-4 mb-2">
+                                        <p class="ft-14 f-muli-SemiBold text-Gray w-80">Hi there! Thanks for reaching out regarding the UX Designer role at our company. We’re excited to learn
+                                            more about you and your experience in the field.</p>
+                                        <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                                    </div>
+        
+                                </div>
+        
+                                <div>
+                                    <div class="d-flex mb-2 gap-1">
+                                        <img src="../../assets/Images/Ellipse 195 (1).png" alt="Example Image" style="width: 20px; height: 20px;">
+                                        <span class="ft-14 f-muli-bold text-Black">Candidate</span>
+                                    </div> 
+        
+                                
+                                    <div class="d-flex justify-content-between ms-4 mb-2">
+                                        <p class="ft-14 f-muli-SemiBold text-Gray w-80">Hello! Thank you for considering my application. I’m really interested in the role and excited about the
+                                                opportunity to contribute to your team</p> 
+                                        <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                                    </div>
+        
+                                </div>
+        
+                                <div>
+                                    <div class="d-flex mb-2 gap-1">
+                                        <img src="../../assets/Images/Ellipse 177.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                        <span class="ft-14 f-muli-bold text-Black">HR</span>
+                                    </div>  
+        
+                                    <div class="d-flex justify-content-between ms-4 mb-2">
+                                        <p class="ft-14 f-muli-SemiBold text-Gray w-80">Great to here! Before we proceed further, could you please provide a brief overview of your background
+                                            and experience in UX design?</p>
+                                        <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                                    </div> 
+                                    
+                                </div>  
+        
+                                <div>
+                                    <div class="d-flex mb-2 gap-1">
+                                        <img src="../../assets/Images/Ellipse 195 (1).png" alt="Example Image" style="width: 20px; height: 20px;">
+                                        <span class="ft-14 f-muli-bold text-Black">Candidate</span>
+                                    </div> 
+                
+                                    <div class="d-flex justify-content-between ms-4 mb-2">
+                                        <p class="ft-14 f-muli-SemiBold text-Gray w-80">Of course! I have a Bachelor’s degree in Graphic Design with a specialization in User Experience. Over the
+                                            past eight years, I’ve worked with several tech companies, focusing on creating intuitive and user-friendly
+                                            interfaces for web and mobile applications. I’ve led projects from concept to launch, conducting user
+                                            research, wireframing, prototyping, and collaborating closely with cross-functional teams to ensure a
+                                            seamless user experience.</p>
+                                        <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                                    </div>   
+                                    
+                                </div>    
+                
+                                <div>
+                                    <div class="d-flex mb-2 gap-1">
+                                        <img src="../../assets/Images/Ellipse 177.png" alt="Example Image" style="width: 20px; height: 20px;">
+                                        <span class="ft-14 f-muli-bold text-Black">HR</span>
+                                    </div> 
+                
+                                    <div class="d-flex justify-content-between ms-4 mb-2">
+                                        <p class="ft-14 f-muli-SemiBold text-Gray w-80">That sounds impressive! we’re definitely looking for someone with hands-on experience in the full UX design
+                                            process. Can you share an example of a project where you had to solve a particularly challenging
+                                            UX problem?</p>
+                                        <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                                    </div>     
+                                    
+                                </div>      
+                                
+                                <div>
+                                    <div class="d-flex mb-2 gap-1">
+                                        <img src="../../assets/Images/Ellipse 195 (1).png" alt="Example Image" style="width: 20px; height: 20px;">
+                                        <span class="ft-14 f-muli-bold text-Black">Candidate</span>
+                                    </div> 
+                    
+                                    <div class="d-flex justify-content-between ms-4">
+                                        <p class="ft-14 f-muli-SemiBold text-Gray w-80">Absolutely. One project that comes to mind is when I was working on a mobile banking app. The challenge
+                                            was to simplify the complex process of transferring funds between accounts while ensuring security and
+                                            compliance with regulatory requirements. I conducted extensive user research to understand pain points
+                                            and user behaviors, which informed the design decisions. Through iterative testing and feedback, we were
+                                            able to streamline the process and significantly improve the user experience.</p> 
+                                        <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                                    </div> 
+                                    
+                                </div>    
+                            </div>
+    
+                        </p-accordionTab>
+                    </p-accordion>
+                </div>
+            </div>
+
+        </p-tabPanel>
+
+        <p-tabPanel header="Header II">
+            <ng-template pTemplate="header">
+                <div>
+                    <div class="d-flex justify-content-center">
+                        <i class="fa-solid fa-user fa-lg text-Gray"></i>
+                    </div>
+                    <div class="f-muli-bold">Interview</div>
+                </div>
+            </ng-template>
+
+            <div class="container-fluid">
+        
+                <div class="custome-accordion mb-3 mt-2">
+    
+                    <div class="d-flex align-items-baseline">
+                        <p-button [icon]="activeState[0] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(0)" styleClass="p-button-text" label="Interviewer">   
+                        </p-button>
+                        
+                    </div>
+                    
+                    <p-accordion>
+                        <p-accordionTab  [(selected)]="activeState[0]">
+    
+                            <div class="ms-4">
+
+                                    
+                                <span class="ft-14 f-muli-bold text-Black">Please select member to participate as interviewer
+                                </span>
+                                <div class="mb-2">
+                                    <div class="customedialog-multiselect mb-2">
+                                        <p-multiSelect  footer="hello" [options]="Organization" placeholder="Select member(s)" dropdownIcon="bi bi-caret-down-fill" optionLabel="name" [showClear]="true">
+                                        </p-multiSelect>
+                                    </div>
+                                 </div>
+                                 
+                            </div>
+    
+                        </p-accordionTab>
+                    </p-accordion>
+                </div>
+
+                <div class="custome-accordion mb-3 mt-2">
+    
+                    <div class="d-flex align-items-baseline">
+                        <p-button [icon]="activeState[1] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(1)" styleClass="p-button-text" label="Interview">   
+                        </p-button>
+                        
+                    </div>
+                    
+                    <p-accordion>
+                        <p-accordionTab  [(selected)]="activeState[1]">
+    
+                            <div class="ms-4">
+                                
+                                <div class="row mb-2">
+                                    <div class="col-sm-6">
+                                        <div class="ft-14 text-Black f-muli-bold">Interview Name
+                                            <span class="text-Orange">*</span>
+                                        </div>
+                                        <div class="mb-2">
+                                            <input pInputText type="text" placeholder="Technical Interview" class="w-100 h-30 br-3">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="ft-14 text-Black f-muli-bold">Interviewer
+                                            <span class="text-Orange">*</span>
+                                        </div>
+                                        <div class="input-wrapper">
+                                            <div class="customedialog-multiselect mb-2">
+                                                <p-multiSelect  footer="hello" [options]="Organization" placeholder="Manav joshi" dropdownIcon="bi bi-caret-down-fill" optionLabel="name" [showClear]="true">
+                                                </p-multiSelect>
+                                            </div>
+                                            <img src="../../assets/Images/Ellipse 226.png"> 
+                                          </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2">
+                                    <div class="col-sm-6">
+                                        <span class="ft-14 f-muli-bold text-Black">Date
+                                            <span class="text-Orange">*</span>
+                                        </span>
+                                        <div class="mb-2">
+                                            <p-calendar inputId="basic" [(ngModel)]="date1" placeholder="11/04/2024" [showIcon]="true" class="custome-calender"></p-calendar>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <span class="ft-14 f-muli-bold text-Black">Time
+                                            <span class="text-Orange">*</span>
+                                        </span>
+                                        <div class="mb-2">
+                                            <p-dropdown [options]="Time" placeholder="10:00 AM" dropdownIcon="bi bi-caret-down-fill" optionLabel="name" class="customedialog-dropdown"></p-dropdown>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="table-paginator">
+                                    <p-table [value]="array2">
+                                        <ng-template pTemplate="header">
+                                            <tr>
+                                                <th class="ft-14 text-Black f-muli-bold">Interviewer Name</th>
+                                                <th class="ft-14 text-Black f-muli-bold">Interview Title</th>
+                                                <th class="ft-14 text-Black f-muli-bold">Date</th>
+                                                <th class="ft-14 text-Black f-muli-bold">Feedback(Overall Rating)</th>
+                                            </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="body" let-product let-rowData>
+                                            <tr>
+                    
+                                                <td class="ft-14 text-Gray"> 
+                                                    <div class="flex-wrap">
+                                                        <img [src]="product.image" alt="Image" style="width: 20px; height: 20px;" class="me-1">
+                                                        {{product.InterviewerName}}
+                                                    </div>
+                                                   
+                                                </td>
+                                    
+                                                <td class="ft-14 text-Gray"> {{product.InterviewTitle}}</td>
+                                                <td class="ft-14 text-Gray"> {{product.Date}}</td>
+                                                <td class="ft-14 text-Gray">
+                                                    <div class="d-flex">
+                                                        <i class="pi pi-star-fill text-yellow me-1"></i>
+                                                        <i class="pi pi-star-fill text-yellow me-1"></i>
+                                                        <i class="pi pi-star-fill text-yellow me-1"></i>
+                                                        <i class="pi pi-star-fill text-yellow me-1"></i>
+                                                        <i class="fa-regular fa-star text-yellow me-1"></i>
+                                                        <span class="ft-12 text-yellow">(4.0)</span>
+                                                    </div>
+
+                                                     {{product.Feedback}}
+                                                </td>
+                                               
+                                            </tr>
+                                        </ng-template>
+                                    </p-table>
+                                </div>
+
+                                <div class="d-flex justify-content-end mb-4 mt-3">
+                                    <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2">Submit</button>
+                                    <button class="btn btn-custom btn-gray ft-14 f-muli-SemiBold">Cancel</button>
+                                </div>
+
+                            </div>
+    
+                        </p-accordionTab>
+                    </p-accordion>
+                </div>
+
+              
+
+            </div>
+        </p-tabPanel>
+
+
+        <p-tabPanel header="Header III">
+            <ng-template pTemplate="header">
+                <div>
+                    <div class="d-flex justify-content-center">
+                        <i class="fa-solid fa-bell fa-lg text-Gray"></i>
+                    </div>
+                    <div class="f-muli-bold">Reminder</div>
+                </div>
+            </ng-template>
+
+            <div class="container-fluid">
+        
+                <div class="custome-accordion mb-3 mt-2">
+    
+                    <div class="d-flex align-items-baseline">
+                        <p-button [icon]="activeState[0] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(0)" styleClass="p-button-text" label="Reminder">   
+                        </p-button>
+                        
+                    </div>
+                    
+                    <p-accordion>
+                        <p-accordionTab  [(selected)]="activeState[0]">
+    
+                            <div class="ms-4">
+
+                                <div class="row mb-2">
+                                    <div class="col-sm-6">
+                                        <span class="ft-14 f-muli-bold text-Black">Set Date
+                                            <span class="text-Orange">*</span>
+                                        </span>
+                                        <div class="mb-2">
+                                            <p-calendar inputId="basic" [(ngModel)]="date1" placeholder="11/04/2024" [showIcon]="true" class="custome-calender"></p-calendar>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <span class="ft-14 f-muli-bold text-Black">Description
+                                            <span class="text-Orange">*</span>
+                                        </span>
+                                        <div class="mb-2">
+                                            <input pInputText type="text" placeholder="Enter comment" class="w-100 h-30 br-3">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="col-sm-6">
+                                        <span class="ft-14 f-muli-bold text-Black">Status
+                                            <span class="text-Orange">*</span>
+                                        </span>
+                                         <div class="mb-2">
+                                            <p-dropdown [options]="Status" placeholder="Interview" dropdownIcon="bi bi-caret-down-fill" optionLabel="name" class="customedialog-dropdown"></p-dropdown>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="table-paginator">
+                                    <p-table [value]="array3">
+                                        <ng-template pTemplate="header">
+                                            <tr>
+                                                <th class="ft-14 text-Black f-muli-bold">Reminder Date</th>
+                                                <th class="ft-14 text-Black f-muli-bold">Description</th>
+                                            </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="body" let-product let-rowData>
+                                            <tr>
+                                                <td class="ft-14 text-Gray"> {{product.ReminderDate}}</td>
+                                                <td class="ft-14 text-Gray"> {{product.Description}}</td>
+                                               
+                                            </tr>
+                                        </ng-template>
+                                    </p-table>
+                                </div>
+
+                                <div class="d-flex justify-content-end mb-4 mt-3">
+                                    <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2">Submit</button>
+                                    <button class="btn btn-custom btn-gray ft-14 f-muli-SemiBold">Cancel</button>
+                                </div>
+
+                            </div>
+    
+                        </p-accordionTab>
+                    </p-accordion>
+                </div>
+
+            </div>
+        </p-tabPanel>
+        
+    </p-tabView>
+
+    
+
+</p-dialog>

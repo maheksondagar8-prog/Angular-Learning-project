@@ -1,0 +1,216 @@
+@font-face {
+    font-family: "Muli";
+    src: url("../Fonts/Muli.ttf") format("truetype");
+  }
+  
+  @font-face {
+    font-family: "Muli Bold";
+    src: url("../Fonts/Muli-Bold.ttf") format("truetype");
+  }
+  
+  @font-face {
+    font-family: "Muli BoldItalic";
+    src: url("../Fonts/Muli-BoldItalic.ttf") format("truetype");
+    font-style: italic;
+  }
+  
+  @font-face {
+    font-family: "Muli ExtraLight";
+    src: url("../Fonts/Muli-ExtraLight.ttf") format("truetype");
+  
+  }
+  
+  @font-face {
+    font-family: "Muli ExtraLightItalic";
+    src: url("../Fonts/Muli-ExtraLightItalic.ttf") format("truetype");
+    font-style: italic;
+  }
+  
+  @font-face {
+    font-family: "Muli Italic";
+    src: url("../Fonts/Muli-Italic.ttf") format("truetype");
+    font-style: italic;
+  }
+  
+  @font-face {
+    font-family: "Muli Light";
+    src: url("../Fonts/Muli-Light.ttf") format("truetype");
+  
+  }
+  
+  @font-face {
+    font-family: "Muli LightItalic";
+    src: url("../Fonts/Muli-LightItalic.ttf") format("truetype");
+    font-style: italic;
+  }
+  
+  @font-face {
+    font-family: "Muli SemiBold";
+    src: url("../Fonts/Muli-SemiBold.ttf") format("truetype");
+  
+  }
+  
+  @font-face {
+    font-family: "Muli SemiBoldItalic";
+    src: url("../Fonts/Muli-Semi-BoldItalic.ttf") format("truetype");
+    font-style: italic;
+  }
+  
+  /*Font-Size*/
+// * {
+//     font-family: "Muli";
+//  }
+  
+  .f-muli-bold {
+    font-family: "Muli Bold";
+  }
+  
+  .f-muli-BoldItalic {
+    font-family: "Muli BoldItalic";
+  }
+  
+  .f-muli-ExtraLight {
+    font-family: "Muli ExtraLight";
+  }
+  
+  .f-muli-ExtraLightItalic {
+    font-family: "Muli ExtraLightItalic";
+  }
+  
+  .f-muli-Light {
+    font-family: "Muli Light";
+  }
+  
+  .f-muli-LightItalic {
+    font-family: "Muli LightItalic";
+  }
+  
+  .f-muli-SemiBold {
+    font-family: "Muli SemiBold";
+  }
+  
+  .f-muli-SemiBoldItalic {
+    font-family: "Muli SemiBoldItalic";
+  }
+  
+  .ft-45 {
+    font-size: calc(25px + 20 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-65 {
+    font-size: calc(32px + 33 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-36 {
+    font-size: calc(20px + 16 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-22 {
+    font-size: calc(13px + 9 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-18 {
+    font-size: calc(14px + 4 * ((100vw - 320px) / (1920 - 320)))  !important;
+  }
+  
+  .ft-16 {
+    font-size: calc(13px + 3 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-40 {
+    font-size: calc(25px + 15 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-30 {
+    font-size: calc(17px + 13 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-28 {
+    font-size: calc(16px + 12 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-26 {
+    font-size: calc(15px + 11 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-25 {
+    font-size: calc(15px + 10 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-24 {
+    font-size: calc(14px + 10 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-20 {
+    font-size: calc(13px + 7 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-19 {
+    font-size: calc(12px + 7 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  
+  
+  .ft-15 {
+    font-size: calc(11px + 4 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-14 {
+    font-size: calc(11px + 3 * ((100vw - 320px) / (1920 - 320))) !important;
+  }
+  
+  .ft-13 {
+    font-size: calc(10px + 3 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-12 {
+    font-size: calc(10px + 2 * ((100vw - 320px) / (1920 - 320)));
+  }
+  
+  .ft-11 {
+    font-size: calc(9px + 2 * ((100vw - 1206px) / (1920 - 1206)));
+  }
+  
+  /*Font-Weight*/
+  
+  .fw-thin {
+    font-weight: 100;
+  }
+  
+  .fw-extralight {
+    font-weight: 200;
+  }
+  
+  .fw-light {
+    font-weight: 300;
+  }
+  
+  .fw-regular {
+    font-weight: 400;
+  }
+  
+  .fw-medium {
+    font-weight: 500;
+  }
+  
+  .fw-semibold {
+    font-weight: 600;
+  }
+  
+  .fw-bold {
+    font-weight: 700;
+  }
+  
+  .fw-extrabold {
+    font-weight: 800;
+  }
+  
+  .fw-900 {
+    font-weight: 900;
+  }
+  
+  /* Font-style */
+  
+  .fs-italic {
+    font-style: italic;
+  }

@@ -1,0 +1,30 @@
+[
+    { "Id": 0,
+      "JobName": "UI / UX Designer",
+       "PeopleHire": 10, 
+       "JoiningDuration": "6 Month",
+       "JobPostDate":"11/04/2024",
+       "Status":"Hold"
+    },
+    { "Id": 1,
+      "JobName": "HR",
+       "PeopleHire": 10, 
+       "JoiningDuration": "3 Month",
+       "JobPostDate":"11/04/2024",
+       "Status":"Hold"
+    },
+    { "Id": 2,
+      "JobName": "Software Engineer",
+       "PeopleHire": 10, 
+       "JoiningDuration": "1 Year",
+       "JobPostDate":"11/04/2024",
+       "Status":"Hold"
+    },
+    { "Id": 3,
+      "JobName": ".Net Developer (SSE/Team Lead/ Architect)",
+       "PeopleHire": 10, 
+       "JoiningDuration": "3 Month",
+       "JobPostDate":"11/04/2024",
+       "Status":"Hold"
+    }
+]

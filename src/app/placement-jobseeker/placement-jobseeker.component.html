@@ -1,0 +1,734 @@
+<section class="bg-lightWhite p-3">
+
+    <div class="d-flex justify-content-end mb-4 mt-3">
+        <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2" (click)="addtoseeker()">Add Job Seekers</button>
+    </div>
+    
+        <div class="container-fluid mt-2 br-10 bg-White p-3">
+            <div class="p-2">
+            
+                <div class="input-with-dropdown border h-30 mb-3 br-3">
+                    <span class="p-input-icon-left">
+                        <i class="pi pi-search"></i>
+                    </span>
+                    <input pInputText type="text" placeholder="Search by candidate">
+        
+                    <p-dropdown [options]="JobTitle" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="JobTitle"></p-dropdown>
+                    <p-dropdown [options]="location" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="Location"></p-dropdown>
+                    <p-dropdown [options]="Date" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar me-2" placeholder="Date"></p-dropdown>
+        
+        
+                    <i class="pi pi-times text-White bg-Orange p-1 br-30 me-2 times"></i>
+        
+                </div> 
+
+                
+                <div class="table-paginator">
+                    <p-table [value]="array1">
+
+
+                        <ng-template pTemplate="header">
+                            <tr>
+                        
+                                <th class="ft-14 text-Black f-muli-bold">
+                                    <p-checkbox name="groupname" value="val1" class="me-3"></p-checkbox>
+                                    Job Seekers Name</th>
+                                <th class="ft-14 text-Black f-muli-bold">Department</th>
+                                <th class="ft-14 text-Black f-muli-bold">Mail</th>
+                                <th class="ft-14 text-Black f-muli-bold">Experience (Years)</th>
+                                <th class="ft-14 text-Black f-muli-bold">Skills</th>
+                                <th class="ft-14 text-Black f-muli-bold">Status</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-product let-rowData>
+                            <tr (click)="displayseekerdata(rowData.employee)">
+                            
+                                <td class="ft-14 text-Gray">
+                                    <p-checkbox name="groupname" value="val1" class="me-3"></p-checkbox>
+                                    <img [src]="product.image" alt="Image" style="width: 20px; height: 20px;" class="me-1">
+                                    {{product.employee}}
+                                </td>
+                                <td class="ft-14 texy-Gray">{{product.department}}</td>
+                                <td class="ft-14 text-Gray">{{product.mail}}</td>
+                                <td class="ft-14 text-Gray">{{product.Experience}}</td>
+                                <td class="ft-14 text-Gray">
+                                    <div class="d-flex">
+                                        <div class="text-Gray bg-lightOrange p-1 br-3 me-2">{{product.skills}}</div>
+                                        <div class="text-Gray bg-lightOrange p-1 br-3 me-2">{{product.skill1}}</div>
+                                        <div class="text-Gray bg-lightOrange p-1 br-3 me-2">{{product.skill2}}</div>
+                                    </div>
+                                </td>
+                                <td class="ft-14 text-Gray" [style.color]="changecolor(rowData)">{{product.status}}</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </div>
+        
+        </div>
+    
+</section> 
+
+
+<p-dialog position="right"  [(visible)]="addseekerdata" [style]="{ 'width': '50%', 'height': '100%' }"  (onHide)="closetoseeker()" class="custome-dialog">
+    
+    <ng-template pTemplate="header" class="bg-lightWhite">
+        <div>
+            <span class="ft-14 f-muli-SemiBold text-Gray p-1">Add Job Seekers</span>
+        </div>
+    </ng-template>
+
+<section>
+
+    <div class="container-fluid">
+    
+
+        <div class="custome-accordion mb-3 mt-2">
+
+            <div class="d-flex align-items-baseline">
+                <p-button [icon]="activeState[0] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(0)" styleClass="p-button-text" label="Personal Information">   
+                </p-button>
+                  
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[0]">
+
+                    <div class="ms-4">
+                        <div class="row mb-1">
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">First Name
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="Aayushi" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Last Name
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="Lad" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                        </div> 
+
+                        <div class="row mb-1">
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Email
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="aayushi@evisionits.com" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Phone Number
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="+91 9876543210" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                        </div> 
+
+                        <div class="mb-1">
+                            <div class="ft-14 text-Black f-muli-bold">Address
+                                <span class="text-Orange">*</span>
+                            </div>
+                            <div class="mb-4">
+                                <input pInputText type="text" placeholder="208, Siddhraj Zori, Near Sargasan Cross Road," class="w-100 h-30 br-3">
+                            </div>
+                            <div class="mb-2">
+                                <input pInputText type="text" placeholder="Near KH-0, Gandhinagar, Gujarat" class="w-100 h-30 br-3">
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-lg-4">
+                                <span class="ft-14 text-Black f-muli-bold">State</span>
+                                <span class="text-red">*</span>
+                    
+                                <div class="dropdown">
+                                    <p-dropdown [options]="State" placeholder="Gujrat" dropdownIcon="bi bi-caret-down-fill" optionLabel="name" class="customedialog-dropdown"></p-dropdown>
+                                </div>
+        
+                            </div>
+                            <div class="col-lg-4">
+                                <span class="ft-14 text-Black f-muli-bold">City</span>
+                                <span class="text-red">*</span>
+                                <input type="text" class="h-30 br-3 w-100 m-width-100" placeholder="Gandhinagar"
+                                    pInputText />
+                            </div>
+                            <div class="col-lg-4">
+                                <span class="ft-14 text-Black f-muli-bold">Pincode</span>
+                                <span class="text-red">*</span>
+                                <input type="text" class="h-30 br-3 w-100 m-width-100" placeholder="382421" pInputText />
+                            </div>
+                        </div>
+                    </div>
+
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+
+        <div class="custome-accordion mb-3">
+
+            <div class="d-flex align-items-baseline">
+    
+                <p-button [icon]="activeState[1] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(1)" styleClass="p-button-text" label="Professional Summary"></p-button>
+                  
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[1]">
+
+                    <div class="mb-2 ms-4">
+                        <div class="mb-2">
+                            <span class="ft-14 f-muli-bold text-Black">Career Objectives
+                                <span class="text-Orange">*</span>
+                            </span>
+                            <div>
+                                <textarea rows="2" cols="30" placeholder="A UX Designer's career goal should inherently prioritize the user's needs and experiences. Whether it's mastering a new prototyping tool or leading a design team, the goal must aim to enhance the user's interaction with the product." 
+                                class="custome-input-2 br-3" pInputTextarea class="w-100 br-3 p-2"></textarea>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="ft-14 text-Gray f-muli-SemiBold">Skills</span>
+                        </div>
+
+                        <div class="d-flex">
+                            <div>
+                                <i class="pi pi-star-fill pi-2xs bg-lightOrange text-Orange p-2 mt-2 br-3"></i>
+                            </div>
+                            <div class="mb-2 d-flex flexcolumn">
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Creative Suite</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Illustrator</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Photoshop</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Figma</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> 
+                    
+                   
+
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+
+
+        <div class="custome-accordion mb-3">
+
+            <div class="d-flex align-items-baseline">
+                <p-button [icon]="activeState[2] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(2)" styleClass="p-button-text" label="Work Experience"></p-button>
+                  
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[2]">
+
+                    <div class="mb-2 ms-4">
+                        <div class="row mb-1">
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Job Title
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="Sr. UX Designer" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Company Name
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="Evision IT Solution Pvt Ltd" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                        </div> 
+
+                        <div class="row mb-1">
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Date of Employerment
+                                </span>
+                                <div class="d-flex mb-2 flexcolumn">
+                                    <div class="me-2">
+                                        <span class="ft-14 f-muli-bold text-Black">From</span>
+                                        <p-calendar inputId="basic" [(ngModel)]="date1" placeholder="July 2022" [showIcon]="true" class="custome-calender"></p-calendar>
+                                    </div>
+                                    <div>
+                                        <span class="ft-14 f-muli-bold text-Black">To</span>
+                                        <p-calendar inputId="basic" [(ngModel)]="date1" placeholder="July 2022" [showIcon]="true" class="custome-calender"></p-calendar>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Key Responsibilities*
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <textarea rows="2" cols="30" placeholder="Research, Prototypes, Create wireframes, User Flows, Testing Design, User Testing, Communication" 
+                                    class="custome-input-2 br-3" pInputTextarea class="w-100 br-3"></textarea>
+                                </div>
+                            </div>
+                            <div class="ft-14 text-Orange f-muli-SemiBold">Add more experience</div>
+                        </div> 
+
+                    </div>
+
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+
+        <div class="custome-accordion mb-3">
+
+            <div class="d-flex align-items-baseline">
+                <p-button [icon]="activeState[3] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(3)" styleClass="p-button-text" label="Education"></p-button>
+                  
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[3]">
+
+                    <div class="ms-4">
+                        <div class="row mb-1">
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Field of Study
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="Sr. UX Designer" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Collage/University Name
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="Gujarat Technological University" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                        </div> 
+
+                        <div class="row mb-1">
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Academic Year
+                                </span>
+                                <div class="d-flex flexcolumn mb-2">
+                                    <div class="me-2">
+                                        <span class="ft-14 f-muli-bold text-Black">From</span>
+                                        <p-calendar inputId="basic" [(ngModel)]="date1" placeholder="July 2022" [showIcon]="true" class="custome-calender"></p-calendar>
+                                    </div>
+                                    <div>
+                                        <span class="ft-14 f-muli-bold text-Black">To</span>
+                                        <p-calendar inputId="basic" [(ngModel)]="date1" placeholder="July 2022" [showIcon]="true" class="custome-calender"></p-calendar>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ft-14 text-Orange f-muli-SemiBold">Add more experience</div>
+                    </div>
+
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+
+        <div class="d-flex justify-content-end mb-4 mt-3">
+            <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2">Save</button>
+            <button class="btn btn-custom btn-gray ft-14 f-muli-SemiBold">Cancel</button>
+        </div>
+
+    </div>
+</section> 
+
+</p-dialog>
+
+<p-dialog position="right"  [(visible)]="seekerdata" [style]="{ 'width': '50%', 'height': '100%' }"  (onHide)="closeseeker()" class="custome-dialog">
+    
+    <ng-template pTemplate="header" class="bg-lightWhite">
+        <div>
+            <span class="ft-14 f-muli-SemiBold text-Gray p-1">Add Job Seekers</span>
+        </div>
+    </ng-template>
+
+<section>
+
+    <div class="container-fluid">
+    
+
+        <div class="custome-accordion mb-3 mt-2">
+
+            <div class="d-flex align-items-baseline">
+                <p-button [icon]="activeState[0] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(0)" styleClass="p-button-text" label="Personal Information">   
+                </p-button>
+                  
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[0]">
+
+                    <div class="ms-4">
+                        <div class="row mb-1">
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">First Name
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <span class="ft-14 text-Gray">Aayushi</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Last Name
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <span class="ft-14 text-Gray">Lad</span>
+                                </div>
+                            </div>
+                        </div> 
+
+                        <div class="row mb-1">
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Email
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <span class="ft-14 text-Gray">aayushi@evisionits.com</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Phone Number
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <span class="ft-14 text-Gray">+91 9876543210</span>
+                                </div>
+                            </div>
+                        </div> 
+
+                        <div class="mb-1">
+                            <div class="ft-14 text-Black f-muli-bold">Address
+                                <span class="text-Orange">*</span>
+                            </div>
+                            <div class="mb-4">
+                                <span class="ft-14 text-Gray">208, Siddhraj Zori, Near Sargasan Cross Road</span>
+                            </div>
+                            <div class="mb-2">
+                                <span class="ft-14 text-Gray">Near KH-0, Gandhinagar, Gujarat</span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-4">
+                                <span class="ft-14 text-Black f-muli-bold">State</span>
+                                <span class="text-red">*</span>
+                    
+                                <div class="dropdown">
+                                    <span class="ft-14 text-Gray">Gujrat</span>  
+                                </div>
+        
+                            </div>
+                            <div class="col-sm-4">
+                                <span class="ft-14 text-Black f-muli-bold">City</span>
+                                <span class="text-red">*</span>
+                                <div class="ft-14 text-Gray">Gandhinagar</div>
+                            </div>
+                            <div class="col-sm-4">
+                                <span class="ft-14 text-Black f-muli-bold">Pincode</span>
+                                <span class="text-red">*</span>
+                                <div class="ft-14 text-Gray">382421</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+
+        <div class="custome-accordion mb-3">
+
+            <div class="d-flex align-items-baseline">
+    
+                <p-button [icon]="activeState[1] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(1)" styleClass="p-button-text" label="Professional Summary"></p-button>
+                  
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[1]">
+
+                    <div class="mb-2 ms-4">
+                        <div class="mb-2">
+                            <span class="ft-14 f-muli-bold text-Black">Career Objectives
+                                <span class="text-Orange">*</span>
+                            </span>
+                            <div>
+                                <span class="ft-14 text-Gray">A UX Designer's career goal should inherently prioritize the user's needs and experiences. Whether it's mastering a new prototyping tool or leading a design team, the goal must aim to enhance the user's interaction with the product.</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="ft-14 text-Gray f-muli-SemiBold">Skills</span>
+                        </div>
+
+                        <div class="d-flex">
+                            <div>
+                                <i class="pi pi-star-fill pi-2xs bg-lightOrange text-Orange p-2 mt-2 br-3"></i>
+                            </div>
+                            <div class="mb-2 d-flex flexcolumn">
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Creative Suite</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Illustrator</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Photoshop</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Figma</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> 
+                    
+                   
+
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+
+
+        <div class="custome-accordion mb-3">
+
+            <div class="d-flex align-items-baseline">
+                <p-button [icon]="activeState[2] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(2)" styleClass="p-button-text" label="Work Experience"></p-button>
+                  
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[2]">
+
+                    <div class="mb-2 ms-4">
+                        <div class="row mb-1">
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Job Title
+                                </span>
+                                <div class="mb-2">
+                                    <span class="ft-14 text-Gray">Sr. UX Designer</span>  
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Company Name
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <span class="ft-14 text-Gray">Evision IT Solution Pvt Ltd</span>  
+                                </div>
+                            </div>
+                        </div> 
+
+                        <div class="row mb-1">
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Date of Employerment
+                                </span>
+                                <div class="d-flex mb-2 flexcolumn">
+                                    <div class="me-2">
+                                        <span class="ft-14 f-muli-bold text-Black">From</span>
+                                        <p-calendar inputId="basic" [(ngModel)]="date1" placeholder="July 2022" [showIcon]="true" class="custome-calender-value"></p-calendar> 
+                                       
+                                    </div>
+                                    <div>
+                                        <span class="ft-14 f-muli-bold text-Black">To</span>
+                                        <p-calendar inputId="basic" [(ngModel)]="date1" placeholder="July 2022" [showIcon]="true" class="custome-calender-value"></p-calendar> 
+                                       
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Key Responsibilities
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <span class="ft-14 text-Gray">Research, Prototypes, Create wireframes, User Flows, Testing Design, User Testing, Communication</span>  
+                                </div>
+                            </div>
+                            <div class="ft-14 text-Orange f-muli-SemiBold">Add more experience</div>
+                        </div> 
+
+                    </div>
+
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+
+        <div class="custome-accordion mb-3">
+
+            <div class="d-flex align-items-baseline">
+                <p-button [icon]="activeState[3] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(3)" styleClass="p-button-text" label="Education"></p-button>
+                  
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[3]">
+
+                    <div class="ms-4">
+                        <div class="row mb-1">
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Field of Study
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <span class="ft-14 text-Gray">Sr. UX Designer</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Collage/University Name
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <span class="ft-14 text-Gray">Gujarat Technological University</span>
+                                </div>
+                            </div>
+                        </div> 
+
+                        <div class="row mb-1">
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Academic Year
+                                </span>
+                                <div class="d-flex flexcolumn mb-2">
+                                    <div class="me-2">
+                                        <span class="ft-14 f-muli-bold text-Black">From</span>
+                                        <p-calendar inputId="basic" [(ngModel)]="date1" placeholder="July 2022" [showIcon]="true" class="custome-calender-value"></p-calendar>
+                                    </div>
+                                    <div>
+                                        <span class="ft-14 f-muli-bold text-Black">To</span>
+                                        <p-calendar inputId="basic" [(ngModel)]="date1" placeholder="July 2022" [showIcon]="true" class="custome-calender-value"></p-calendar>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ft-14 text-Orange f-muli-SemiBold">Add more experience</div>
+                    </div>
+
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+
+        <div class="d-flex justify-content-end mb-4 mt-3">
+            <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2">Save</button>
+            <button class="btn btn-custom btn-gray ft-14 f-muli-SemiBold">Cancel</button>
+        </div>
+
+    </div>
+</section> 
+
+</p-dialog>

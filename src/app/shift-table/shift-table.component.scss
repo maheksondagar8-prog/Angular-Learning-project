@@ -1,0 +1,22 @@
+.time-table-wrapper {
+    display: flex;
+    width: 100%;
+}
+
+.fixed-table {
+    width: 180px;
+    flex-shrink: 0;
+}
+
+.scroll-table {
+    width: calc(100% - 63px);
+    overflow-x: auto;
+    flex: 0 0 auto;
+}
+
+.time-col {
+    width: 90px;
+    min-width: 90px;
+    text-align: center;
+    white-space: nowrap;
+}

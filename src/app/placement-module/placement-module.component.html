@@ -1,0 +1,122 @@
+<section class="p-2 bg-lightWhite ">
+    <div class="mt-3">
+        <div class="ft-24 f-muli-SemiBold text-Black">Let’s Create your Organization</div>
+        <div class="ft-14 f-muli-SemiBold text-Gray">Give us a few pieces of information about your company</div>
+    </div>
+    <div class="border br-10 bg-White mt-5 p-3">
+
+       <div class="row">
+            <div class="col-lg-2">
+                <div>
+                    <div class="text-Black f-muli-bold ft-12 mb-1">Organization Logo</div>
+                    <div class="organization_logo">
+                        <img src="../../assets/Images/Group 8486.png">
+                    </div>
+                </div>
+                  
+            </div>
+            <div class="col-lg-10">
+
+                <div class="mb-4 mt-3">
+                    <div class="ft-14 text-Gray">This logo will be displayed on documents such as JobWise 
+                        Portal.</div>
+                    <div class="ft-12 text-Gray">Preferred Image Size: 240 x 240 pixels @72 DPI, Maximum size of 1MB.</div>
+                </div>
+
+                <div class="mb-2">
+                    <div class="ft-14 text-Black f-muli-bold">Organization Name 
+                        <span class="text-Orange">*</span>
+                    </div>
+                    <div class="ft-14 text-Gray mb-1">This is your registered business name which will appear in all the JobWise</div>
+                    <div class="mb-2">
+                        <input pInputText type="text" placeholder="Pandit Deendayal Energy University (PDPU)" class="w-100 h-30 br-3">
+                    </div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-lg-6 col-md-12">
+                        <span class="ft-14 text-Black f-muli-bold mb-2">Website URL
+                            <span class="text-Orange">*</span>
+                        </span>
+                        <div class="mb-2">
+                            <input pInputText type="text" placeholder="https://www.pdpu.ac.in" class="w-100 h-30 br-3">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12">
+                        <span class="ft-14 text-Black f-muli-bold mb-2">Email
+                            <span class="text-Orange">*</span>
+                        </span>
+                        <div class="mb-2">
+                            <input pInputText type="text" placeholder="admissions@spm.pdpu.ac.in" class="w-100 h-30 br-3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-lg-6 col-md-12 ">
+                        <span class="ft-14 text-Black f-muli-bold mb-2">Business Location
+                            <span class="text-Orange">*</span>
+                        </span>
+                        <div class="mb-2">
+                            <p-dropdown [options]="Location"  placeholder="India" dropdownIcon="bi bi-caret-down-fill" optionLabel="name" class="customedialog-dropdown"></p-dropdown>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12">
+                        <span class="ft-14 text-Black f-muli-bold mb-2">Industry
+                            <span class="text-Orange">*</span>
+                        </span>
+                        <div class="mb-2">
+                            <p-dropdown [options]="Date" placeholder="Select an Industry type" dropdownIcon="bi bi-caret-down-fill" optionLabel="name" class="customedialog-dropdown"></p-dropdown>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <div class="ft-14 text-Black f-muli-bold">Organization Address
+                        <span class="text-Orange">*</span>
+                    </div>
+                    <div class="ft-14 text-Gray mb-1">This will be considered as the address of your primary work location.</div>
+                    <div class="mb-4">
+                        <input pInputText type="text" placeholder="Knowledge Corridor, Raisan Village" class="w-100 h-30 br-3">
+                    </div>
+                    <div class="mb-2">
+                        <input pInputText type="text" placeholder="PDPU Road, Gandhinagar, Gujarat 382007" class="w-100 h-30 br-3">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-lg-4">
+                        <span class="ft-14 text-Black f-muli-bold">State</span>
+                        <span class="text-red">*</span>
+            
+                        <div class="dropdown">
+                            <p-dropdown [options]="Location" placeholder="Gujrat" dropdownIcon="bi bi-caret-down-fill" optionLabel="name" class="customedialog-dropdown"></p-dropdown>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-4">
+                        <span class="ft-14 text-Black f-muli-bold">City</span>
+                        <span class="text-red">*</span>
+                        <input type="text" class="h-30 br-3 w-100 m-width-100" placeholder="Gandhinagar"
+                            pInputText />
+                    </div>
+                    <div class="col-lg-4">
+                        <span class="ft-14 text-Black f-muli-bold">Pincode</span>
+                        <span class="text-red">*</span>
+                        <input type="text" class="h-30 br-3 w-100 m-width-100" placeholder="382421" pInputText />
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end">
+                    <div>
+                        <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2" type="submit">Save</button>
+                    </div>
+                    <div>
+                        <button class="btn-save-2 ft-14 f-muli-SemiBold text-Orange bg-White br-3" type="submit">Cancel</button>
+                    </div>
+                </div>
+            </div>
+     </div> 
+
+    </div>
+</section>

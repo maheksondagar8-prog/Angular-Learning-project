@@ -1,0 +1,62 @@
+.times{
+    vertical-align: middle;
+    font-size: 11px;
+}
+
+@media (max-width: 494px) {
+    .flexcolumn {
+      flex-direction: column;
+      justify-content: center;
+    }
+}
+
+.p-inputtext::placeholder{
+    color: #626262 !important;
+    font-size: calc(11px + 3 * ((100vw - 320px) / (1920 - 320)));
+}
+
+.plus-icons{
+    margin-right: 0.5rem;
+    margin-top: 3px;
+    border: 1px solid #FF5D00;
+    border-radius: 28px;
+    font-size: 10px;
+    padding: 2px;
+}
+
+.CustomColDiv{
+    position: absolute;
+    z-index: 14;
+    right: 2%;
+    top: 2%;
+}
+.CustomizeColBtn{
+
+    background-color: #FF5D00;
+    color: #ffff;
+    padding:3px 6px 3px 6px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+.visible {
+
+    .show-icon {
+      opacity: 0;
+    }
+  
+    &:hover {
+  
+      .show-icon {
+        opacity: 1;
+      }
+  
+    }
+}
+.Colhidden {
+    display: none !important;
+}
+
+.tooltipContent{
+  background-color: white;
+  color: black;
+}

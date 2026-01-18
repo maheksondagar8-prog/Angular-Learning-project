@@ -1,0 +1,120 @@
+<p-table [value]="treeData" tableStyleClass="ListviewTable">
+  <ng-template pTemplate="header">
+    <tr>
+      <th style="width: 50%">Designation Name</th>
+      <th style="width: 30%">Total Employee</th>
+      <th style="width: 20%">Actions</th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body">
+    <ng-container *ngFor="let node of treeData; let i = index">
+      <tr cdkDrag [cdkDragData]="{ node, parent: treeData, index: i }">
+        <td>
+          <span cdkDragHandle class="cursor-move me-2">
+            <i class="fa-solid fa-grip-vertical"></i>
+          </span>
+
+          <i
+            class="pi"
+            [ngClass]="node.expanded ? 'pi-chevron-down' : 'pi-chevron-right'"
+            *ngIf="node.children?.length"
+            (click)="toggle(node)"
+          >
+          </i>
+
+          {{ node.name }}
+        </td>
+
+        <td>{{ node.employeeCount }}</td>
+
+        <td>
+          <span class="VisibleIcon">
+            <i class="fas fa-pen mx-2"></i>
+            <i class="fa-solid fa-trash mx-2"></i>
+          </span>
+        </td>
+      </tr>
+      <ng-container *ngIf="node.expanded && node.children?.length">
+        <ng-container
+          *ngTemplateOutlet="
+            recursive;
+            context: { $implicit: node.children, level: 1 }
+          "
+        >
+        </ng-container>
+      </ng-container>
+    </ng-container>
+  </ng-template>
+</p-table>
+
+<!-- Recursive template for children -->
+<ng-template #recursive let-children let-level="level">
+  <ng-container *ngFor="let child of children; let ci = index">
+    <tr cdkDrag [cdkDragData]="{ node: child, parent: children, index: ci }">
+      <td>
+        <div
+          style="display: flex; align-items: center"
+          [style.padding-left.px]="level * 20"
+        >
+          <span cdkDragHandle class="cursor-move me-2">
+            <i class="fa-solid fa-grip-vertical"></i>
+          </span>
+
+          <i
+            class="pi"
+            [ngClass]="child.expanded ? 'pi-chevron-down' : 'pi-chevron-right'"
+            *ngIf="child.children?.length"
+            (click)="toggle(child)"
+          >
+          </i>
+
+          <span class="ms-2">{{ child.name }}</span>
+        </div>
+      </td>
+
+      <td>
+        {{ child.employeeCount }}
+      </td>
+
+      <td>
+        <span class="VisibleIcon">
+          <i class="fas fa-pen mx-2"></i>
+          <i class="fa-solid fa-trash mx-2"></i>
+        </span>
+      </td>
+    </tr>
+    <ng-container *ngIf="child.expanded && child.children?.length">
+      <ng-container
+        *ngTemplateOutlet="
+          recursive;
+          context: { $implicit: child.children, level: level + 1 }
+        "
+      >
+      </ng-container>
+    </ng-container>
+  </ng-container>
+</ng-template>
+
+<button class="btn btn-primary" (click)="calculatePayslip()">
+  Calculate Payslip
+</button>
+
+<table class="table mt-3" *ngIf="payslips.length">
+  <thead>
+    <tr>
+      <th>Employee</th>
+      <th>Gross</th>
+      <th>Deductions</th>
+      <th>Net Salary</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of payslips">
+      <td>{{ p.name }}</td>
+      <td>{{ p.grossSalary }}</td>
+      <td>{{ p.totalDeduction }}</td>
+      <td>{{ p.netSalary }}</td>
+    </tr>
+  </tbody>
+</table>

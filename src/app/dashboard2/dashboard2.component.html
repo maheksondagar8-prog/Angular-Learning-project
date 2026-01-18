@@ -1,0 +1,316 @@
+<!-- Jobwise dashboard Componets --> 
+<div class="header">
+
+    <div class="top-header mb-4">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a href="#" class="Header-logo me-2" role="button">
+                    <img src="../../assets/Images/jobwise-logo.svg" alt="JobWise"
+                        class="text-decoration-none m-height-100 m-width-100 h-100 w-100">
+                </a>
+            <div class="custome-toggle">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">For Employers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Career Advice</a>
+                    </li>
+                </ul>
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <button class="btn btn-custom btn-soft-orange ft-14 f-muli-SemiBold me-2" type="submit">Sign In</button>
+                    </div>
+                    <div>
+                        <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold" type="submit">Post Job</button>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </nav> 
+        
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-5 mb-2">
+                <div class="custom-input">
+                    <input type="email" class="form-control" id="exampleInputEmail1"
+                    placeholder="Job title,keywords">
+                </div>
+                <span class="position-relative"><i class="position-child pi pi-search"></i></span>
+
+                <!-- <div class="content mt-2 f-muli-SemiBold ft-14 text-Gray">
+                    <span class="text-Orange f-muli-SemiBold ft-14 mb-2">Post your resume</span> - It only takes a few
+                    seconds
+                </div> -->
+            </div>
+            <div class="col-lg-5 mb-2">
+                <div class="custom-input">
+                     <input type="email" class="form-control" id="exampleInputEmail1"
+                        placeholder="City, state, zip code or country">
+                </div>
+
+                <span class="position-relative"><i class="position-child fa-solid fa-location-dot"></i></span>
+                <!-- <div class="content mt-2 f-muli-SemiBold ft-14 text-Gray">
+                    <span class="text-Orange f-muli-SemiBold ft-14 mb-2">Employer Post a Job</span> - Your next hire is here.
+                </div> -->
+            </div>
+            <div class="col-lg-2">
+                <button type="button" (click)="toggleSection()" label="Warning"
+                    class="btn btn-custom btn-orange btn-style text-decoration-none ft-14 f-muli-SemiBold text-White">Find Job</button>
+            </div>
+        </div>
+    </div>
+
+</div>   
+
+
+
+<section class="mt-4" *ngIf="isSectionVisible">
+    <div class="custome-container">
+       
+        <div class="container mb-4">
+            <div class="btn-group mb-2 me-3">
+                <p-dropdown [options]="cities" [(ngModel)]="selectedCity" optionLabel="name"
+                    class="custome-dropdown f-muli-SemiBold ft-14" placeholder="Remote"></p-dropdown>
+            </div>
+
+            <div class="btn-group  mb-2 me-3">
+                <p-dropdown [options]="cities1" [(ngModel)]="selectedCity" optionLabel="name"
+                    class="custome-dropdown f-muli-SemiBold ft-14" placeholder="EXPERIENCE"></p-dropdown>
+            </div>
+
+            <div class="btn-group  mb-2 me-3">
+                <p-dropdown [options]="cities1" [(ngModel)]="selectedCity" optionLabel="name"
+                    class="custome-dropdown f-muli-SemiBold ft-14 br-3" placeholder="SALARY"></p-dropdown>
+            </div>
+            <div class="btn-group  mb-2 me-3">
+                <p-dropdown [options]="cities1" [(ngModel)]="selectedCity" optionLabel="name"
+                    class="custome-dropdown f-muli-SemiBold ft-14" placeholder="EDUCATION"></p-dropdown>
+            </div>
+            <div class="btn-group  mb-2 me-3">
+                <p-dropdown [options]="cities1" [(ngModel)]="selectedCity" optionLabel="name"
+                    class="custome-dropdown f-muli-SemiBold ft-14" placeholder="POSTED BY"></p-dropdown>
+            </div>
+            <div class="btn-group  mb-2 me-3">
+                <p-dropdown [options]="cities1" [(ngModel)]="selectedCity" optionLabel="name"
+                    class="custome-dropdown f-muli-SemiBold ft-14" placeholder="LOCATION"></p-dropdown>
+            </div>
+            
+
+        </div>
+        <div class="row">
+            <div class="col-lg-5 mb-3">
+                <div class="card border-style p-3 mb-3" [class.selected]="isSelected" [class.default]="!isSelected" (click)="changeborder()">
+                    <div class="mb-2">
+                        <h3 class="ft-20 text-Gray f-muli-bold">.Net Developer (SSE/Team Lead/Architect)</h3>
+                        <h4 class="ft-14 text-Gray f-muli-SemiBold">Evision IT Solution Pvt LtdGandhinagar, Gujarat</h4>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <div class="d-flex align-items-center br-3 bg-lightOrange p-2">
+                                <i class="fa-solid fa-money-bill text-Orange me-2"></i>
+                                <span class="ft-12 text-Orange f-muli-SemiBold">₹20,00,000 - ₹25,00,000 Per Year</span>
+                            </div>
+                            <div class="d-flex align-items-center br-3 bg-lightOrange p-2">
+                                <i class="fa-solid fa-briefcase text-Orange me-2"></i>
+                                <span class="ft-12 text-Orange f-muli-SemiBold">Full-Time</span>
+                            </div>
+                        </div>
+                    </div>
+                    <ul type="circle">
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">We looking for a Sr. Developer / Technical
+                            Lead / Architect who should be highly skilled .Net
+                            developer with a strong background in building scalable, high-quality and high-performance
+                            web applications on the Microsoft technology stack</li>
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">Utilize established development tools,
+                            guidelines and conventions including but not limited to
+                            Visual Studio, ASP.NET, SQL Server, HTML, CSS, JavaScript, and C#</li>
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">Understand requirements from internal
+                            customers, i.e. Management and staff and suggest user
+                            friendly options for developing the application</li>
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">Documenting the requirements and extend
+                            excising operational documentation</li>
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">Create and deliver data-driven reports</li>
+                    </ul>
+                </div>
+                <div class="card border-style p-3 mb-3">
+                    <div class="mb-2">
+                        <h3 class="ft-20 text-Gray f-muli-bold">.Net Developer (SSE/Team Lead/Architect)</h3>
+                        <h4 class="ft-14 text-Gray f-muli-SemiBold">Move On Consultancy Gandhinagar, Gujarat</h4>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <div class="d-flex align-items-center br-3 bg-lightOrange p-2">
+                                <i class="fa-solid fa-money-bill text-Orange me-2"></i>
+                                <span class="ft-12 text-Orange f-muli-SemiBold">₹20,00,000 - ₹25,00,000 Per Year</span>
+                            </div>
+                            <div class="d-flex align-items-center br-3 bg-lightOrange p-2">
+                                <i class="fa-solid fa-briefcase text-Orange me-2"></i>
+                                <span class="ft-12 text-Orange f-muli-SemiBold">Full-Time</span>
+                            </div>
+                        </div>
+                    </div>
+                    <ul type="circle">
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">We looking for a Sr. Developer / Technical
+                            Lead / Architect who should be highly skilled .Net
+                            developer with a strong background in building scalable, high-quality and high-performance
+                            web applications on the Microsoft technology stack</li>
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">Utilize established development tools,
+                            guidelines and conventions including but not limited to
+                            Visual Studio, ASP.NET, SQL Server, HTML, CSS, JavaScript, and C#</li>
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">Understand requirements from internal
+                            customers, i.e. Management and staff and suggest user
+                            friendly options for developing the application</li>
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">Documenting the requirements and extend
+                            excising operational documentation</li>
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">Create and deliver data-driven reports</li>
+                    </ul>
+                </div>
+                <div class="card border-style p-3 mb-2">
+                    <div class="mb-2">
+                        <h3 class="ft-20 text-Gray f-muli-bold">.Net Developer (SSE/Team Lead/Architect)</h3>
+                        <h4 class="ft-14 text-Gray f-muli-SemiBold">Confidential IT SolutionGandhinagar, Gujarat</h4>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <div class="d-flex align-items-center br-3 bg-lightOrange p-2">
+                                <i class="fa-solid fa-money-bill text-Orange me-2"></i>
+                                <span class="ft-12 text-Orange f-muli-SemiBold">₹20,00,000 - ₹25,00,000 Per Year</span>
+                            </div>
+                            <div class="d-flex align-items-center br-3 bg-lightOrange p-2">
+                                <i class="fa-solid fa-briefcase text-Orange me-2"></i>
+                                <span class="ft-12 text-Orange f-muli-SemiBold">Full-Time</span>
+                            </div>
+                        </div>
+                    </div>
+                    <ul type="circle">
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">We looking for a Sr. Developer / Technical
+                            Lead / Architect who should be highly skilled .Net
+                            developer with a strong background in building scalable, high-quality and high-performance
+                            web applications on the Microsoft technology stack</li>
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">Utilize established development tools,
+                            guidelines and conventions including but not limited to
+                            Visual Studio, ASP.NET, SQL Server, HTML, CSS, JavaScript, and C#</li>
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">Understand requirements from internal
+                            customers, i.e. Management and staff and suggest user
+                            friendly options for developing the application</li>
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">Documenting the requirements and extend
+                            excising operational documentation</li>
+                        <li class="ft-12 text-lightGray f-muli-SemiBold">Create and deliver data-driven reports</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-7 border-style p-3">
+                <div class="card-2">
+                    <h3 class="ft-20 text-Gray f-muli-bold">.Net Developer (SSE/Team Lead/Architect)</h3>
+                    <h4 class="ft-14 text-Gray f-muli-SemiBold">Evision IT Solution Pvt LtdGandhinagar, Gujarat</h4>
+                    <div>
+                        <button type="button" label="Warning"
+                            class="btn-custom btn btn-orange text-decoration-none ft-14 f-muli-SemiBold text-White mb-3">Apply
+                            Job</button>
+                    </div>
+                    <h3 class="ft-20 text-Gray f-muli-bold">Job details</h3>
+                    <h4 class="ft-12 text-Gray f-muli-SemiBold">Here’s how the job details align with your profile</h4>
+
+                    <div class="mb-4">
+                        <div class="mb-3">
+                            <span class="d-flex align-items-baseline mb-1">
+                                <i class="fa-solid fa-money-bill text-Orange"></i>
+                                <span class="ft-14 text-Black ms-2 f-muli-bold">Pay</span>
+                            </span>
+                            <span class="ft-12 text-Orange br-3 bg-lightOrange p-2 f-muli-SemiBold ms-4">₹20,00,000 - ₹25,00,000 Per
+                                Year</span>
+                        </div>
+                        <div class="mb-3">
+                            <span class="d-flex align-items-baseline mb-1">
+                                <i class="fa-solid fa-briefcase text-Orange"></i>
+                                <span class="ft-14 text-Black ms-2 f-muli-bold ">Job Type</span>
+                            </span>
+                            <span class="ft-12 text-Orange br-3 bg-lightOrange p-2 f-muli-SemiBold ms-4">Full-Time</span>
+                        </div>
+                        <div class="mb-3">
+                            <span class="d-flex align-items-baseline mb-1">
+                                <i class="fa-regular fa-clock text-Orange"></i>
+                                <span class="ft-14 text-Black ms-2 f-muli-bold">Shift and schedule</span>
+                            </span>
+                            <span class="ft-12 text-Orange br-3 bg-lightOrange p-2 mr-2 f-muli-SemiBold ms-4">Day Shift</span>
+                            <span class="ft-12 text-Orange br-3 bg-lightOrange p-2 f-muli-SemiBold">Monday to friday</span>
+                        </div>
+                        <div>
+                            <span class="d-flex align-items-baseline mb-1">
+                                <i class="fa-solid fa-location-dot text-Orange"></i>
+                                <span class="ft-14 text-Black ms-2 f-muli-bold ">Location</span>
+                            </span>
+
+                            <span class="ft-12 text-Orange br-3 bg-lightOrange p-2 f-muli-SemiBold ms-4">Gandhinagar</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <h3 class="text-Gray ft-20 mt-2 f-muli-bold">Benefit</h3>
+                        <h4 class="text-Gray ft-13">Pulled from the full job description</h4>
+                        <ul type="circle">
+                            <li class="ft-13 text-Gray">Health insurance</li>
+                            <li class="ft-13 text-Gray">Leave encashment</li>
+                            <li class="ft-13 text-Gray">Paid time off</li>
+                            <li class="ft-13 text-Gray">Provident Fund</li>
+                            <li class="ft-13 text-Gray">Work from home</li>
+                        </ul>
+                    </div>
+                    <div class="mb-2">
+                        <h3 class="text-Gray ft-20 f-muli-bold">Full job description</h3>
+                        <ul type="circle">
+                            <li class="ft-13 text-Gray">Utilize established development tools,
+                                guidelines and conventions including but not limited to Visual Studio, ASP.NET, SQL
+                                Server, HTML, CSS,
+                                JavaScript, and C#</li>
+                            <li class="ft-13 text-Gray">Understand requirements from internal customers,
+                                i.e. Management and staff and suggest user friendly options for developing the
+                                application</li>
+                            <li class="ft-13 text-Gray">Documenting the requirements and extend existing
+                                operational documentation</li>
+                            <li class="ft-13 text-Gray">Create and deliver data-driven reports</li>
+                            <li class="ft-13 text-Gray">Design, code and test new Web or Windows
+                                applications</li>
+                            <li class="ft-13 text-Gray">Create technical specifications and test plans
+                                Enhance existing systems by analyzing business objectives, preparing an action plan and
+                                identifying
+                                areas for modification and improvement </li>
+                            <li class="ft-13 text-Gray">Maintain existing software systems by
+                                identifying and correcting software defects</li>
+                            <li class="ft-13 text-Gray">Investigate and develop skills in new
+                                technologies </li>
+                        </ul>
+                    </div>
+                    <div class="mb-2">
+                        <h3 class="text-Gray ft-20 f-muli-bold">Skills Required</h3>
+                        <ul type="circle">
+                            <li class="ft-13 text-Gray">Strong experience in C#, Asp.net, SQL Server,
+                                Entity Framework, WCF, Jquery and Web Services, Windows service, JSON, XML</li>
+                            <li class="ft-13 text-Gray">Good to have: Knowledge on CMS like Kentico,
+                                Sitecore, EPI Server and Ektron</li>
+
+                        </ul>
+                    </div>
+                    <div class="mb-2">
+                        <h3 class="text-Gray ft-20 f-muli-bold">Experience</h3>
+                        <ul type="circle">
+                            <li class="ft-13 text-Gray">3 to 8 years</li>
+                        </ul>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>   
+

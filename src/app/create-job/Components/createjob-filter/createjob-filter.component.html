@@ -1,0 +1,49 @@
+<div class="input-with-dropdown border h-30 mb-3 br-3">
+    <span class="p-input-icon-left">
+        <i class="pi pi-search"></i>
+    </span>
+    <input pInputText type="text" [(ngModel)]="searchText" placeholder="Search by WorkItem Id / Title" (keyup)="onFilterChange($event)">
+
+    <p-multiSelect [options]="JobTitle"  [(ngModel)]="SelectedFieldType" optionLabel="name" dropdownIcon="bi bi-caret-down-fill" placeholder="JobTitle"
+    (onChange)="showfilteresult()" class="customedialog-multiselect" >
+
+        <ng-template pTemplate="selectedItems">
+            <ng-container>
+              <span *ngIf="SelectedFieldType.length === 0">
+                {{ "JobTitle"}}</span>
+              <span *ngIf="SelectedFieldType.length === 1 || SelectedFieldType.length > 1">
+                <span>
+                  {{ SelectedFieldType[0].name }}
+                </span>
+              </span>
+              <span class="ms-1" *ngIf="SelectedFieldType.length > 1">
+                (+{{ SelectedFieldType.length - 1 }})</span>
+            </ng-container>
+          </ng-template>
+    </p-multiSelect>
+
+    <p-multiSelect [options]="Duration"  [(ngModel)]="duration" optionLabel="name" dropdownIcon="bi bi-caret-down-fill" placeholder="Duration"
+    (onChange)="showfilteresult()" class="customedialog-multiselect">
+
+        <ng-template pTemplate="selectedItems">
+            <ng-container>
+              <span *ngIf="duration.length === 0">
+                {{ "Duration"}}</span>
+              <span *ngIf="duration.length === 1 || duration.length > 1">
+                <span>
+                  {{ duration[0].name }}
+                </span>
+              </span>
+              <span class="ms-1" *ngIf="duration.length > 1">
+                (+{{ duration.length - 1 }})</span>
+            </ng-container>
+          </ng-template>
+    </p-multiSelect>
+
+    <!-- <p-dropdown [options]="Date"  (onChange)="showfilteresult()" [(ngModel)]="date" optionLabel="name" dropdownIcon="bi bi-caret-down-fill" class="serachbar me-2"
+        placeholder="Date"></p-dropdown> -->
+
+
+    <i class="pi pi-times text-White bg-Orange p-1 br-30 me-2 times" (click)="clearfilter()"></i>
+
+</div>

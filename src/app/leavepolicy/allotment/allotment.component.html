@@ -1,0 +1,152 @@
+<form #allotmentForm="ngForm">
+    <!-- Name Field -->
+    <div class="row mb-2">
+        <div class="col-lg-6 col-md-6 col-sm-12">
+            <label class="ft-14 f-muli-SemiBold text-black customlabel me-1 text-nowrap" for="name">Name<span
+                    class="ft-14 f-muli-bold text-red">*</span>
+            </label>
+            <input id="name" type="text" [(ngModel)]="name" name="name" #nameRef="ngModel" required
+                pattern="^(?!\s)(?!.*\s$)[a-zA-Z ]+$" (ngModelChange)="name = $event.trim()" />
+
+            <div class="error" *ngIf="nameRef.touched">
+                <span *ngIf="nameRef.errors?.['required']">Name is required.</span>
+                <span *ngIf="!nameRef.errors?.['required'] && nameRef.errors?.['pattern']">White spaces &
+                    number is not
+                    allowed.</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row mb-2">
+        <div class="col-lg-6 col-md-6 col-sm-12">
+            <label class="ft-14 f-muli-SemiBold text-black" for="keyCode">Code<span
+                    class="ft-14 f-muli-SemiBold text-red">*</span>
+            </label>
+            <input id="keyCode" type="text" [(ngModel)]="keyCode" name="keyCode" #keyCodeRef="ngModel" required
+                pattern="^(?!\s)(?!.*\s$)[A-Za-z0-9]+$" (ngModelChange)="keyCode = $event.trim()" />
+
+            <div class="error" *ngIf="keyCodeRef.touched">
+                <span *ngIf="keyCodeRef.errors?.['required']">Code is required.</span>
+                <span *ngIf="!keyCodeRef.errors?.['required'] && keyCodeRef.errors?.['pattern']">White
+                    spaces not
+                    allowed.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Type -->
+    <div class="mb-1">
+        <div class="w-100 custom-radioBtn">
+            <label class="ft-14 f-muli-SemiBold text-black" for="payMode">Type<span
+                    class="ft-14 f-muli-SemiBold text-red">*</span>
+            </label>
+            <div class="d-flex gap-1 mt-2">
+
+                <p-radioButton name="payMode" [value]='true' [(ngModel)]="payMode" inputId="paid" #payModeeRef="ngModel"
+                    required></p-radioButton>
+                <label for="paid" class="ml-2 ft-14 text-black">Paid</label>
+
+                <p-radioButton name="payMode" [value]="false" [(ngModel)]="payMode" inputId="Unpaid"
+                    #payModeeRef="ngModel" required></p-radioButton>
+                <label for="Unpaid" class="ml-2 ft-14 text-black">Unpaid
+                </label>
+
+            </div>
+            <div class="error" *ngIf="payModeeRef.touched">
+                <span *ngIf="payModeeRef.errors?.['required']">Type is required.</span>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row mb-2">
+        <div class="col-lg-6 col-md-6 col-sm-12">
+            <label class="ft-14 f-muli-SemiBold text-black" for="description">Description<span
+                    class="ft-14 f-muli-SemiBold text-red">*</span>
+            </label>
+            <textarea id="description" rows="3" cols="30" maxlength="200" type="text" [(ngModel)]="description"
+                (ngModelChange)="description = $event.trim()" name="description" #descriptionRef="ngModel" required
+                [pattern]="'^(?!\\s).*(?<!\\s)$'"></textarea>
+
+            <div class="error" *ngIf="descriptionRef.touched">
+                <span *ngIf="descriptionRef.errors?.['required']"> description is required.</span>
+                <span *ngIf="!descriptionRef.errors?.['required'] && descriptionRef.errors?.['pattern']">white
+                    space not
+                    allow.</span>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Valid From -->
+    <div class="row">
+        <div class="col-lg-6 col-md-6 col-sm-12 mb-2">
+            <label class="ft-14 f-muli-SemiBold text-black customlabel text-nowrap" for="validFrom">Valid
+                From<span class="ft-14 f-muli-bold text-red">*</span>
+            </label>
+            <div class="ft-12 text-gray f-muli-SemiBold">Leave reports will be generated from this
+                date
+                and it can’t be changed</div>
+            <div class="w-100 customDaterangepicker">
+                <p-calendar [firstDayOfWeek]="startOfTheWeek" [readonlyInput]="true" [showButtonBar]="true"
+                    [maxDate]="maxStartDate" [(ngModel)]="validFrom" *ngIf="maxStartDate; else noMaxDate"
+                    [showIcon]="true" placeholder="dd-MMM-yyyy" appendTo="body" aria-autocomplete="none" id="validfrom"
+                    (onSelect)="onStartDateChange()" name="validFrom" #validFromRef="ngModel" [required]="true">
+                </p-calendar>
+                <ng-template #noMaxDate>
+                    <p-calendar [firstDayOfWeek]="startOfTheWeek" [readonlyInput]="true" [showButtonBar]="true"
+                        [(ngModel)]="validFrom" [showIcon]="true" placeholder="dd-MMM-yyyy" appendTo="body"
+                        dateFormat="dd/mm/yy" id="validFrom" name="validFrom" (onSelect)="onStartDateChange()"
+                        #validFromRef="ngModel" [required]="true">
+                    </p-calendar>
+                </ng-template>
+                <!-- <div class="error" *ngIf="validFromRef?.touched && validFromRef?.errors?.['required']">
+                    <span>Date is required.</span>
+                </div> -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Expires on -->
+    <div class="row">
+        <div class="col-lg-6 col-md-6 col-sm-12 mb-2">
+            <label class="ft-14 f-muli-SemiBold text-black customlabel text-nowrap" for="validTo">Expires on
+            </label>
+            <div class="ft-12 text-gray f-muli-SemiBold">If this is a recurring policy, this field
+                can
+                be left blank</div>
+            <div class="w-100 customDaterangepicker">
+                <p-calendar [firstDayOfWeek]="startOfTheWeek" [readonlyInput]="true" [showButtonBar]="true"
+                    *ngIf="minEndDate; else noMinDate" [minDate]="minEndDate" [showIcon]="true"
+                    placeholder="dd-MMM-yyyy" name="validTo" appendTo="body" aria-autocomplete="none" id="validTo"
+                    [(ngModel)]="validTo">
+                </p-calendar>
+                <ng-template #noMinDate>
+                    <p-calendar [firstDayOfWeek]="startOfTheWeek" [readonlyInput]="true" [showButtonBar]="true"
+                        [showIcon]="true" placeholder="dd-MMM-yyyy" name="validTo" appendTo="body" dateFormat="dd/mm/yy"
+                        id="validTo" [(ngModel)]="validTo">
+                    </p-calendar>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enable -->
+    <div class="row">
+        <div class="col-lg-6 col-md-6 col-sm-12 mb-2 d-flex flex-column">
+            <label class="ft-14 f-muli-SemiBold text-black mt-1" for="enable">Enabled
+            </label>
+            <p-inputSwitch [(ngModel)]="isEnable" name="isEnable" class="mt-10">
+            </p-inputSwitch>
+        </div>
+    </div>
+
+
+    <div class="d-flex justify-content-end gap-2 p-2 SetupButtonBottom">
+        <button type="button" class="btn btn-custom btn-medium btn-gray ft-14" (click)="onSave()">Save
+        </button>
+    </div>
+</form>

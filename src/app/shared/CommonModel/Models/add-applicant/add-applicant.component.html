@@ -1,0 +1,24 @@
+<p-dialog
+  [modal]="true"
+  [(visible)]="showModal"
+  [style]="{ width: 'calc(100vw - 60%)', height: 'auto' }"
+  class="custome-dialog"
+  (onHide)="HideModal()"
+>
+  <ng-template pTemplate="header" class="bg-lightWhite">
+    <div class="d-flex gap-2 align-items-center">Add Job Applicant</div>
+  </ng-template>
+
+  <!-- <div class="p-3">
+
+        <p-calendar #calender [(ngModel)]="date1" (onSelect)="onDateSelect('calendar')"
+        (onBlur)="onCalendarBlur('calendar')" selectionMode="range" appendTo="body" inputId="range"></p-calendar>
+
+    </div> -->
+
+  <!-- <app-template1></app-template1> -->
+
+  <button (click)="calculate()">Calculate</button>
+
+  
+</p-dialog>

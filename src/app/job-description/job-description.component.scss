@@ -1,0 +1,68 @@
+//  .container{
+//     width: 555px;
+//     margin-top: 140px;
+// }
+// @media (max-width: 375px) {
+
+//     .container{
+//         width:100%;
+//         margin-top: 140px;
+//     }
+// }
+
+// .text-width {
+
+//     width: 409px;
+// }
+  
+// .text-width-title {
+  
+//     width: 390px;
+// }
+
+/* In your component.css */
+
+/* Smooth drag animation */
+.cdk-drag {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* While dragging */
+.cdk-drag-animating {
+  transition: transform 300ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Drop list styles */
+.cdk-drop-list-dragging .cdk-drag {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Placeholder while dragging */
+.cdk-drag-placeholder {
+  opacity: 0.4;
+  background: #f0f0f0;
+}
+
+/* Preview while dragging */
+.cdk-drag-preview {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  background: white;
+  border-radius: 4px;
+  opacity: 0.9;
+}
+
+/* Drag handle cursor */
+.cursor-move {
+  cursor: move;
+}
+
+/* Table row dragging state */
+tr.cdk-drag-preview {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+}
+
+tr.cdk-drag-preview td {
+  display: table-cell;
+}

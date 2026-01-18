@@ -1,0 +1,98 @@
+<div class="container-fluid mt-2 br-10 bg-White p-3">
+    <div class="table-paginator position-relative">
+
+        <div class="CustomColDiv">
+            <span class="CustomizeColBtn" (click)="op.toggle($event)">
+                <i class="fa-solid fa-list fa-xs ft-12" pTooltip="Add or Remove Column" tooltipPosition="top"></i>
+            </span>
+
+            <div class="CustomizeColOverlay">
+                <p-overlayPanel #op>
+                    <span class="text-Gray f-muli-SemiBold ft-14 text-nowrap p-2">
+                        CustomizeView
+                    </span>
+
+                    <div *ngFor="let column of columns let i = index" class="column-line d-flex align-items-center"
+                        [class.Colhidden]="i === 0">
+                        <div class="align-items-center gap-2">
+                            <input class="checkbox-custom" type="checkbox" id="{{ column.name }}" [disabled]="isDisabled(column.name)" 
+                            [checked]="!isHidden(column.name)"
+                            (change)="hideColumn(column.name)">
+
+                            <label class="checkbox-custom-label ft-12 f-muli ms-1" 
+                                for="{{column.name}}">{{column.name}}</label>
+                        </div>
+                    </div>
+                </p-overlayPanel>
+            </div>
+
+        </div>
+
+        <div>
+            <app-createjob-filter (childEvent)="GetFilterDataFn($event)"  (filterChanged)="applyFilter($event)"></app-createjob-filter>
+        </div>
+        <div *ngIf="!dataLoaded">
+            <p-skeleton width="100%" height="23rem"></p-skeleton>
+        </div>
+
+        <div *ngIf="dataLoaded">
+            <p-table [value]="filteredData">
+                <ng-template pTemplate="header">
+
+                    <tr>
+                        <th class="TableCheckboxWidth">
+                            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                          </th>
+                        <ng-container *ngFor="let column of columns; let i = index">
+                            <th *ngIf="!isHidden(column.name)" [style.width.%]="column.columnWidths" (mousedown)="startResizing($event, i)"
+                            class="ft-14 f-muli-bold position-relative text-nowrap">
+                                {{column.name}}
+
+                                <div class="resize-handle" [class.active]="resizing === i" (mouseup)="stopResizing()"></div>
+                            </th>
+                        </ng-container>
+
+                    </tr>
+                </ng-template>
+
+                <ng-template pTemplate="body" let-product let-rowData>
+                    <tr *ngIf="dataLoaded && !noRecord">
+                    
+                        <td style="width:0%">
+                            <p-checkbox name="groupname" value="val1"></p-checkbox>
+                        </td>
+                        <td *ngIf="!isHidden('Job Title')" class="ft-14 texy-Gray">{{product.JobName}}</td>
+                        <td *ngIf="!isHidden('No. of People Hire this job')" class="ft-14 text-Gray">{{product.PeopleHire}}</td>
+                        <td *ngIf="!isHidden('Joining Duration')" class="ft-14 text-Gray">{{product.JoiningDuration}}</td>
+                        <td *ngIf="!isHidden('Job Post Date')" class="ft-14 text-Gray">{{product.JobPostDate}}</td>
+                        <td *ngIf="!isHidden('Status')" class="ft-14 text-Gray visible"
+                        [style.color]="jobchangecolor(rowData)">
+
+                            <div class="d-flex align-items-center  justify-content-between w-100 ">
+                                <div>{{product.Status}}</div>
+
+                                <div class="d-flex align-items-center show-icon">
+                                    <span>
+                                        <i class="fa-solid fa-pencil text-Gray ft-12 bg-lightOrange p-2 br-30 me-2"></i>
+                                    </span>
+                                    <span>
+                                        <i class="fa-solid fa-trash text-Gray ft-12 bg-lightOrange p-2 br-30"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage" let-item>
+                    <tr class="ft-14 f-muli-SemiBold border-bottom-none">
+                        <td colspan="7" class="text-center">
+                            <div class="mt-5">
+                                <img src="../../../assets/Images/no-record.svg" class="m-width-100">
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

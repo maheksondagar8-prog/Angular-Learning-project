@@ -1,0 +1,402 @@
+<div class="p-3">
+    <p-steps [model]="items" [(activeIndex)]="activeStepIndex"></p-steps>
+
+    <div class="step-content">
+        <div *ngIf="activeStepIndex === 0">
+            <h2>Leave Allotment</h2>
+            <!-- <app-allotment></app-allotment> -->
+            <div class="verticalScroll leave-creditreq">
+                <p-accordion [multiple]="true" class="custom-accordion " expandIcon="pi pi-plus-circle"
+                    collapseIcon="pi pi-minus-circle ">
+                    <p-accordionTab [selected]="true" *ngFor="let rule of creditData?.allotment; let i = index">
+                        <ng-template pTemplate="header" class="d-flex">
+                            <div class="ft-14 f-muli-SemiBold me-2">Credit request restrictions.</div>
+                            <!-- Delete accordion -->
+                            <span class="customhover-icon" (click)="deleteRule(i)" [ngClass]="{ 'disabled': i === 0 }">
+                                <i class="fa-solid fa-trash" pTooltip="Delete" tooltipPosition="top"></i>
+                            </span>
+                        </ng-template>
+                        <div class="ft-14 f-muli-SemiBold text-grey">Define what restriction you want to impose for
+                            credit leave
+                            request.</div>
+
+                        <!-- Effective after data -->
+                        <div class="mb-4">
+                            <div class="ft-14 text-black f-muli-SemiBold mb-2">Effective After</div>
+                            <div class="d-flex flex-wrap gap-1 align-items-center">
+                                <input type="text" maxlength="3" [(ngModel)]="rule.effectiveCount" pInputText
+                                    (keypress)="validateNumberInput($event)" class="small-inputBox me-1">
+
+                                <div>
+                                    <p-dropdown [options]="effectivemonth" [(ngModel)]="rule.effectivePeriod"
+                                        optionLabel="name" [filter]="true" filterBy="name" optionValue="code"
+                                        dropdownIcon="bi bi-caret-down-fill" placeholder="Month(s)" optionValue="code"
+                                        [resetFilterOnHide]="true"
+                                        class="custom-dropdown ft-14 f-muli-SemiBold text-gray"
+                                        panelStyleClass="custom-dropdown">
+                                    </p-dropdown>
+                                </div>
+                                <span class="ft-14 text-gray f-muli-SemiBold">From date of joining</span>
+                            </div>
+                        </div>
+
+                        <!-- Credit request restrictions -->
+
+                        <div class="main-div mb-2">
+                            <div class="mb-2">
+                                <p-checkbox [(ngModel)]="rule.isGrant" [binary]="true"></p-checkbox>
+                                <label class="ft-14 text-black f-muli-SemiBold">Leave grant</label> <span
+                                    class=" mx-2 ft-14 text-orange f-muli-SemiBold">Set leave grant restricitons</span>
+                            </div>
+
+                            <div *ngIf="rule.isGrant" class="mx-4">
+
+                                <div class="mb-2">
+                                    <p-checkbox [(ngModel)]="rule.grant.ispast" [binary]="true"></p-checkbox>
+                                    <label class="ft-14 text-gray f-muli-SemiBold">Past dates</label>
+                                    <div *ngIf="rule.grant.ispast"
+                                        class="d-flex flex-wrap gap-2 custom-radio-btn ms-4 mb-2">
+                                        <div>
+                                            <label for="past" class="ml-2 ft-14 text-gray f-muli-SemiBold">Past</label>
+                                        </div>
+                                        <div>
+                                            <input class="small-inputBox" [(ngModel)]="rule.grant.pastDays" pInputText
+                                                #inputField (keypress)="validateNumberInput($event)" type="text"
+                                                maxlength="3" placeholder="0" />
+                                        </div><span
+                                            class="ft-14 text-gray f-muli-SemiBold d-flex align-items-center">days</span>
+                                    </div>
+
+                                </div>
+
+                                <div class="mb-2">
+                                    <p-checkbox [(ngModel)]="rule.grant.isFuture" [binary]="true"></p-checkbox>
+                                    <label class="ft-14 text-gray f-muli-SemiBold">Future dates</label>
+                                    <div *ngIf="rule.grant.isFuture"
+                                        class="d-flex flex-wrap gap-2 custom-radio-btn ms-4 mb-2">
+                                        <div>
+                                            <label for="future"
+                                                class="ml-2 ft-14 text-gray f-muli-SemiBold">Next</label>
+                                        </div>
+                                        <div>
+                                            <input class="small-inputBox" [(ngModel)]="rule.grant.futureDays" pInputText
+                                                #inputField (keypress)="validateNumberInput($event)" type="text"
+                                                maxlength="3" placeholder="0" />
+                                        </div><span
+                                            class="ft-14 text-gray f-muli-SemiBold d-flex align-items-center">days</span>
+                                    </div>
+
+                                </div>
+
+                                <div class="mb-2">
+                                    <p-checkbox [(ngModel)]="rule.grant.isMinLimitReq" [binary]="true"></p-checkbox>
+                                    <label class="ft-14 text-gray f-muli-SemiBold">Minimum limit for requests</label>
+                                    <div *ngIf="rule.grant.isMinLimitReq"
+                                        class="d-flex flex-wrap gap-2 custom-radio-btn ms-4 mb-2">
+                                        <div>
+                                            <label for="past"
+                                                class="ml-2 ft-14 text-gray f-muli-SemiBold">Minimum</label>
+                                        </div>
+                                        <div>
+                                            <input class="small-inputBox" [(ngModel)]="rule.grant.minLimitReqDays"
+                                                pInputText #inputField (keypress)="validateNumberInput($event)"
+                                                type="text" maxlength="3" placeholder="0" />
+                                        </div><span
+                                            class="ft-14 text-gray f-muli-SemiBold d-flex align-items-center">days</span>
+                                    </div>
+
+                                </div>
+
+                                <div class="mb-2">
+                                    <p-checkbox [(ngModel)]="rule.grant.isMaxLimitReq" [binary]="true"></p-checkbox>
+                                    <label class="ft-14 text-gray f-muli-SemiBold">Maximum limit for requests</label>
+                                    <div *ngIf="rule.grant.isMaxLimitReq"
+                                        class="d-flex flex-wrap gap-2 custom-radio-btn ms-4 mb-2">
+                                        <div>
+                                            <label for="past"
+                                                class="ml-2 ft-14 text-gray f-muli-SemiBold">Maximum</label>
+                                        </div>
+                                        <div>
+                                            <input class="small-inputBox" [(ngModel)]="rule.grant.maxLimitReqDays"
+                                                pInputText #inputField (keypress)="validateNumberInput($event)"
+                                                type="text" maxlength="3" placeholder="0" />
+                                        </div><span
+                                            class="ft-14 text-gray f-muli-SemiBold d-flex align-items-center">days</span>
+                                    </div>
+
+                                </div>
+
+                                <div class="mb-2">
+                                    <p-checkbox [(ngModel)]="rule.grant.isMaxReqAllowPeriod"
+                                        [binary]="true"></p-checkbox>
+                                    <label class="ft-14 text-gray f-muli-SemiBold">Maximum number of requests allowed
+                                        within the
+                                        specified
+                                        period</label>
+                                    <div *ngIf="rule.grant.isMaxReqAllowPeriod"
+                                        class="d-flex flex-wrap gap-2 custom-radio-btn ms-4 mb-2">
+                                        <div>
+                                            <input class="small-inputBox" [(ngModel)]="rule.grant.maxReqAllowCount"
+                                                pInputText #inputField (keypress)="validateNumberInput($event)"
+                                                type="text" maxlength="3" placeholder="0" />
+                                        </div><span class="align-items-center">/</span>
+                                        <div>
+                                            <p-dropdown [options]="maxReqAllowedPeriod"
+                                                [(ngModel)]="rule.maxReqAllowPeriod" optionLabel="name" [filter]="true"
+                                                filterBy="name" optionValue="code" dropdownIcon="bi bi-caret-down-fill"
+                                                appendTo="body" placeholder="Month(s)" optionValue="code"
+                                                [resetFilterOnHide]="true"
+                                                class="custom-dropdown ft-14 f-muli-SemiBold text-gray"
+                                                panelStyleClass="custom-dropdown">
+                                            </p-dropdown>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="mb-2">
+                                    <p-checkbox [(ngModel)]="rule.grant.isMinGapReq" [binary]="true"></p-checkbox>
+                                    <label class="ft-14 text-gray f-muli-SemiBold">Minimum limit for requests</label>
+                                    <div *ngIf="rule.grant.isMinGapReq"
+                                        class="d-flex flex-wrap gap-2 custom-radio-btn ms-4 mb-2">
+                                        <div>
+                                            <label for="past"
+                                                class="ml-2 ft-14 text-gray f-muli-SemiBold">Minimum</label>
+                                        </div>
+                                        <div>
+                                            <input class="small-inputBox" [(ngModel)]="rule.grant.minGapReqCount"
+                                                pInputText #inputField (keypress)="validateNumberInput($event)"
+                                                type="text" maxlength="3" placeholder="0" />
+                                        </div><span
+                                            class="ft-14 text-gray f-muli-SemiBold d-flex align-items-center">days</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-2">
+                                    <p-checkbox [(ngModel)]="rule.grant.fileUploadRequired"
+                                        [binary]="true"></p-checkbox>
+                                    <label class="ft-14 text-gray f-muli-SemiBold">Upload supporting documents if the
+                                        request
+                                        exceeds the specified period</label>
+                                    <div *ngIf="rule.grant.fileUploadRequired"
+                                        class="d-flex flex-wrap gap-2 custom-radio-btn ms-4 mb-2">
+                                        <div>
+                                            <label for="past" class="ml-2 ft-14 text-gray f-muli-SemiBold">Mandate
+                                                for</label>
+                                        </div>
+                                        <div>
+                                            <input class="small-inputBox"
+                                                [(ngModel)]="rule.grant.fileUploadRequiredCount" pInputText #inputField
+                                                (keypress)="validateNumberInput($event)" type="text" maxlength="3"
+                                                placeholder="0" />
+                                        </div><span
+                                            class="ft-14 text-gray f-muli-SemiBold d-flex align-items-center">days</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recalculation -->
+                        <div class="main-div mb-2">
+                            <div class="mb-2 d-flex">
+                                <p-checkbox [(ngModel)]="rule.isRecalculation" [binary]="true"></p-checkbox>
+                                <div>
+                                    <div class="ft-14 text-black f-muli-SemiBold">Recalculation</div>
+                                    <div class="ft-14 text-grey f-muli-SemiBold">Configure leave balance recalculation,
+                                        carryover,
+                                        and encashment rules.</div>
+                                </div>
+                            </div>
+                            <div *ngIf="rule.isRecalculation" class="d-flex flex-wrap gap-2 custom-radio-btn ms-4 mb-2">
+                                <div>
+                                    <label for="past" class="ml-2 ft-14 text-gray f-muli-SemiBold">Reset</label>
+                                </div>
+                                <div>
+                                    <p-dropdown [options]="yeartype" [(ngModel)]="rule.reCalculation.resetType"
+                                        optionLabel="effective" [filter]="true" filterBy="name" optionValue="code"
+                                        dropdownIcon="bi bi-caret-down-fill" appendTo="body" placeholder="yearly"
+                                        optionValue="code" [resetFilterOnHide]="true"
+                                        class="custom-dropdown ft-14 f-muli-SemiBold text-gray"
+                                        panelStyleClass="custom-dropdown">
+                                    </p-dropdown>
+                                </div>
+                                <span class="ft-14 text-gray f-muli-SemiBold d-flex align-items-center">on</span>
+                                <div>
+                                    <p-dropdown [options]="lastDay" [(ngModel)]="rule.reCalculation.resetDay"
+                                        optionLabel="name" [filter]="true" filterBy="name" optionValue="code"
+                                        dropdownIcon="bi bi-caret-down-fill" appendTo="body" placeholder="last day"
+                                        optionValue="code" [resetFilterOnHide]="true"
+                                        class="custom-dropdown ft-14 f-muli-SemiBold text-gray"
+                                        panelStyleClass="custom-dropdown">
+                                    </p-dropdown>
+                                </div>
+                                <span class="ft-14 text-gray f-muli-SemiBold d-flex align-items-center">on</span>
+                                <div>
+                                    <p-dropdown [options]="months" [(ngModel)]="rule.reCalculation.resetMonth"
+                                        optionLabel="name" [filter]="true" filterBy="name" optionValue="code"
+                                        dropdownIcon="bi bi-caret-down-fill" appendTo="body" placeholder="December"
+                                        optionValue="code" [resetFilterOnHide]="true"
+                                        class="custom-dropdown ft-14 f-muli-SemiBold text-gray"
+                                        panelStyleClass="custom-dropdown">
+                                    </p-dropdown>
+                                </div>
+                            </div>
+
+                            <div *ngIf="rule.isRecalculation" class="mx-4">
+                                <div class="subItem mb-2">
+                                    <div class="mb-2">
+                                        <p-checkbox [(ngModel)]="rule.isCarryFwd" [binary]="true"></p-checkbox>
+                                        <label class="ft-14 text-black f-muli-SemiBold">Carry forward unused
+                                            leave</label>
+
+                                        <div *ngIf="rule.isCarryFwd"
+                                            class="d-flex flex-wrap gap-2 custom-radio-btn ms-4 mb-2">
+                                            <div>
+                                                <p-dropdown [options]="carryforward"
+                                                    [(ngModel)]="rule.reCalculation.carryFwdType" optionLabel="name"
+                                                    [filter]="true" filterBy="name" optionValue="code" appendTo="body"
+                                                    dropdownIcon="bi bi-caret-down-fill" placeholder="Carry forward"
+                                                    optionValue="code" [resetFilterOnHide]="true"
+                                                    class="custom-dropdown ft-14 f-muli-SemiBold text-gray"
+                                                    panelStyleClass="custom-dropdown">
+                                                </p-dropdown>
+                                            </div>
+                                            <div>
+                                                <input class="small-inputBox"
+                                                    [(ngModel)]="rule.reCalculation.carryFwdCount" pInputText
+                                                    #inputField (keypress)="validateNumberInput($event)" type="text"
+                                                    maxlength="3" placeholder="0" />
+                                            </div>
+                                            <div>
+                                                <p-dropdown [options]="category"
+                                                    [(ngModel)]="rule.reCalculation.carryFwdPercent" optionLabel="name"
+                                                    [filter]="true" filterBy="name" optionValue="code" appendTo="body"
+                                                    dropdownIcon="bi bi-caret-down-fill" placeholder="percent"
+                                                    optionValue="code" [resetFilterOnHide]="true"
+                                                    class="custom-dropdown ft-14 f-muli-SemiBold text-gray"
+                                                    panelStyleClass="custom-dropdown">
+                                                </p-dropdown>
+                                            </div>
+                                            <span
+                                                class="ft-14 text-gray f-muli-SemiBold d-flex align-items-center">Maximum
+                                                limit</span>
+                                            <div>
+                                                <input class="small-inputBox"
+                                                    [(ngModel)]="rule.reCalculation.carryFwdMaxLimit" pInputText
+                                                    #inputField (keypress)="validateNumberInput($event)" type="text"
+                                                    maxlength="3" placeholder="0" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="subItem mb-2">
+                                    <div class="mb-2">
+                                        <p-checkbox [(ngModel)]="rule.isEncash" [binary]="true"></p-checkbox>
+                                        <label class="ft-14 text-black f-muli-SemiBold">Encash unused leave</label>
+                                        <div *ngIf="rule.isEncash"
+                                            class="d-flex flex-wrap gap-2 custom-radio-btn ms-4 mb-2">
+                                            <div>
+                                                <input class="small-inputBox"
+                                                    [(ngModel)]="rule.reCalculation.encashCount" pInputText #inputField
+                                                    (keypress)="validateNumberInput($event)" type="text" maxlength="3"
+                                                    placeholder="0" />
+                                            </div>
+                                            <div>
+                                                <p-dropdown [options]="category"
+                                                    [(ngModel)]="rule.reCalculation.encashPercent" optionLabel="name"
+                                                    [filter]="true" filterBy="name" optionValue="code" appendTo="body"
+                                                    dropdownIcon="bi bi-caret-down-fill" placeholder="percent"
+                                                    optionValue="code" [resetFilterOnHide]="true"
+                                                    class="custom-dropdown ft-14 f-muli-SemiBold text-gray"
+                                                    panelStyleClass="custom-dropdown">
+                                                </p-dropdown>
+                                            </div>
+                                            <span
+                                                class="ft-14 text-gray f-muli-SemiBold d-flex align-items-center">Maximum
+                                                limit</span>
+                                            <div>
+                                                <input class="small-inputBox"
+                                                    [(ngModel)]="rule.reCalculation.encashMaxLimit" pInputText
+                                                    #inputField (keypress)="validateNumberInput($event)" type="text"
+                                                    maxlength="3" placeholder="0" />
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Advance Options -->
+                        <div class="main-div">
+                            <div class="mb-2">
+                                <p-checkbox [(ngModel)]="rule.isAdvanceOption" [binary]="true"></p-checkbox>
+                                <label class="ft-14 text-black f-muli-SemiBold">Advance Options</label>
+                            </div>
+                            <div *ngIf="rule.isAdvanceOption" class="mx-4">
+                                <div class="mb-2 d-flex align-items-center gap-1">
+                                    <p-checkbox [(ngModel)]="rule.advanceOption.isOpenBal" [binary]="true"></p-checkbox>
+                                    <label class="ft-14 text-gray f-muli-SemiBold">Opening balance
+                                        period</label>
+                                    <div>
+                                        <input type="text" maxlength="3" placeholder="0"
+                                            *ngIf="rule.advanceOption.isOpenBal"
+                                            [(ngModel)]="rule.advanceOption.openBalCount" class="small-inputBox"
+                                            (keypress)="validateNumberInput($event)" pInputText #inputField />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div *ngIf="rule.isAdvanceOption" class="mx-4">
+                                <div class="mb-2 d-flex align-items-center gap-1">
+                                    <p-checkbox [(ngModel)]="rule.advanceOption.isMaxBal" [binary]="true"></p-checkbox>
+                                    <label class="ft-14 text-gray f-muli-SemiBold">Maximum balance <span
+                                            class="ft-12 text-orange f-muli-SemiBold"> (No credit when leave balance
+                                            exceed)
+                                        </span></label>
+                                    <div>
+                                        <input type="text" maxlength="3" placeholder="0"
+                                            *ngIf="rule.advanceOption.isMaxBal"
+                                            [(ngModel)]="rule.advanceOption.maxBalCount" class="small-inputBox"
+                                            (keypress)="validateNumberInput($event)" pInputText #inputField />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </p-accordionTab>
+                </p-accordion>
+            </div>
+            <div class="d-flex justify-content-between gap-2 align-items-center p-2 SetupButtonBottom">
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-custom btn-medium btn-gray" (click)="gotoPrev()">Previous</button>
+                    <button class="btn btn-custom btn-medium btn-orange" (click)="addNewRule()">Add New Role</button>
+                </div>
+                <div class="d-flex  align-items-center gap-2">
+                    <button type="button" class="btn btn-custom btn-medium btn-gray ft-14"
+                        (click)="saveCreaditReq()">Save<i class="fa fa-spinner fa-spin ms-1" *ngIf="isLoading"></i>
+                    </button>
+                    <button type="button" class="btn btn-custom btn-medium btn-orange ft-14" (click)="nextPage()">Next<i
+                            class="fa fa-spinner fa-spin ms-1" *ngIf="isLoading"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="activeStepIndex === 1">
+            <h2>Leave Credit Request</h2>
+            <!-- <app-credit-req></app-credit-req> -->
+           
+        </div>
+
+    </div>
+
+    <div class="button-container">
+        <button pButton label="Previous" (click)="prevStep()" [disabled]="activeStepIndex === 0">
+        </button>
+
+        <button pButton label="Next" (click)="nextStep()" [disabled]="activeStepIndex === items.length - 1">
+        </button>
+    </div>
+
+</div>

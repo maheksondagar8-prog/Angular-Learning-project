@@ -1,0 +1,37 @@
+{
+    "isSuccess": true,
+    "message": "Credit leaves search result!",
+    "response": [
+      {
+        "memberID": "fd6a1d31-c0df-42c6-b22a-417e1380829c",
+        "leaves": [
+          {
+            "creditLeaveID": 12,
+            "leaveTypeID": 39,
+            "leaveCount": 1.5,
+            "status": 2,
+            "reviewedOn": "2024-12-05T11:03:47.161189",
+            "reviewedBy": "f54de48b-0d34-4994-ab3b-7357e2cdafd5"
+          }
+        ],
+        "comment": "Test",
+        "modifiedOn": "2024-12-05T00:00:00",
+        "isAutoCredit": false
+      },{
+        "memberID": "fd6a1d31-c0df-42c6-b22a-417e1380829c",
+        "leaves": [
+          {
+            "creditLeaveID": 12,
+            "leaveTypeID": 39,
+            "leaveCount": 1.5,
+            "status": 2,
+            "reviewedOn": "2024-12-05T11:03:47.161189",
+            "reviewedBy": "f54de48b-0d34-4994-ab3b-7357e2cdafd5"
+          }
+        ],
+        "comment": "Test",
+        "modifiedOn": "2024-12-05T00:00:00",
+        "isAutoCredit": false
+      }
+    ]
+}

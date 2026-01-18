@@ -1,0 +1,216 @@
+<section class="p-3 bg-lightWhite">
+
+    <div class="container-fluid mt-2 br-10 bg-White p-3">
+
+            <div class="heading mb-2">
+                <h1 class="ft-24 text-Black f-muli-bold">My Jobs</h1>
+            </div>
+
+            <p-tabView class="custome-tabview">
+                <p-tabPanel>
+                    <ng-template pTemplate="header">
+                        <span class="f-muli-bold me-2">Saved</span>
+                        <span class="text-number f-muli-bold">2</span>
+                    </ng-template>
+                </p-tabPanel>
+
+                <p-tabPanel header="Header II">
+                    <ng-template pTemplate="header">
+                        <span class="f-muli-bold  me-2">Applied</span>
+                        <span class="text-number f-muli-bold">1</span>
+                    </ng-template>
+                </p-tabPanel>
+
+                <p-tabPanel header="Header II">
+                    <ng-template pTemplate="header">
+                        <span class="f-muli-bold  me-2">Interview</span>
+                        <span class="text-number f-muli-bold">1</span>
+                    </ng-template>
+                </p-tabPanel>
+
+            </p-tabView>
+
+
+            <div class="input-with-dropdown border h-30 mb-3 br-3">
+                <span class="p-input-icon-left">
+                    <i class="pi pi-search"></i>
+                </span>
+                <input pInputText type="text" placeholder="Search jobs">
+
+                <p-dropdown [options]="location" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="location"></p-dropdown>
+                <p-dropdown [options]="Status" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="Status"></p-dropdown>
+                <p-dropdown [options]="Date" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar me-2" placeholder="Date"></p-dropdown>
+
+
+                <i class="pi pi-times text-White bg-Orange p-1 br-30 me-2 times"></i>
+
+            </div>
+            <div class="table-paginator">
+                <p-table [value]="array">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="ft-14 text-Black f-muli-bold">Sr no</th>
+                            <th class="ft-14 text-Black f-muli-bold">Job Name</th>
+                            <th class="ft-14 text-Black f-muli-bold">Company Name</th>
+                            <th class="ft-14 text-Black f-muli-bold">location</th>
+                            <th class="ft-14 text-Black f-muli-bold">Applied On</th>
+                            <th class="ft-14 text-Black f-muli-bold">Status</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-product let-rowData>
+                        <tr (click)="showBasicDialog(rowData.srno)">
+                        
+                            <td class="ft-12 text-Gray f-muli-SemiBold">{{product.srno}}</td>
+                            <td class="ft-12 texy-Gray f-muli-SemiBold">{{product.jobname}}</td>
+                            <td class="ft-12 text-Gray f-muli-SemiBold">{{product.companyname}}</td>
+                            <td class="ft-12 text-Gray f-muli-SemiBold">{{product.location}}</td>
+                            <td class="ft-12 text-Gray f-muli-SemiBold">{{product.appliedon}}</td>
+                            <td class="ft-12 text-Gray f-muli-SemiBold visible"
+                            [style.color]="changecolor(rowData)">
+
+                                <div class="d-flex align-items-center  justify-content-between w-100 ">
+                                    <div>{{product.status}}</div>
+                                    <div class="d-flex align-items-center show-icon">
+                                        <span>
+                                            <i class="fa-solid fa-comment fa-2xs text-Gray bg-lightOrange p-2 br-30 me-2"></i>
+                                        </span>
+                                        <span>
+                                            <i class="fa-regular fa-trash-can fa-2xs text-Gray bg-lightOrange p-2 br-30"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+    </div>
+   
+</section> 
+
+<p-dialog position="right"  [(visible)]="displayBasic" [style]="{ 'width': '50%', 'height': '100%' }"  (onHide)="closeBasicDialog() " class="custome-dialog">
+    
+    <ng-template pTemplate="header" class="bg-lightWhite">
+        <div>
+            <span class="ft-14 f-muli-SemiBold text-Gray p-1">Evision IT Solution Pvt Ltd</span>
+            <span class="ft-12 bg-darkgreen br-3 text-White p-1">Applied</span>
+        </div>
+    </ng-template>
+
+<section>
+
+    <div class="container-fluid">
+    
+
+        
+        <div class="custome-accordion mb-3">
+
+            <div class="d-flex align-items-baseline">
+                <p-button [icon]="activeState[0] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(0)" styleClass="p-button-text" label="Message this employer">   
+                </p-button>
+                  
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[0]">
+
+                    <div>
+                        <div class="d-flex mb-2 gap-1">
+                            <img src="../../assets/Images/Ellipse 177.png" alt="Example Image" style="width: 20px; height: 20px;">
+                            <span class="ft-14 f-muli-bold text-Black">HR</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between ms-4 mb-2">
+                            <p class="ft-14 f-muli-SemiBold text-Gray w-80">Hi there! Thanks for reaching out regarding the UX Designer role at our company. We’re excited to learn
+                                more about you and your experience in the field.</p>
+                            <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <div class="d-flex mb-2 gap-1">
+                            <img src="../../assets/Images/Ellipse 195 (1).png" alt="Example Image" style="width: 20px; height: 20px;">
+                            <span class="ft-14 f-muli-bold text-Black">Candidate</span>
+                        </div> 
+
+                    
+                        <div class="d-flex justify-content-between ms-4 mb-2">
+                            <p class="ft-14 f-muli-SemiBold text-Gray w-80">Hello! Thank you for considering my application. I’m really interested in the role and excited about the
+                                    opportunity to contribute to your team</p> 
+                            <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <div class="d-flex mb-2 gap-1">
+                            <img src="../../assets/Images/Ellipse 177.png" alt="Example Image" style="width: 20px; height: 20px;">
+                            <span class="ft-14 f-muli-bold text-Black">HR</span>
+                        </div>  
+
+                        <div class="d-flex justify-content-between ms-4 mb-2">
+                            <p class="ft-14 f-muli-SemiBold text-Gray w-80">Great to here! Before we proceed further, could you please provide a brief overview of your background
+                                and experience in UX design?</p>
+                            <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                        </div> 
+                        
+                    </div>  
+
+                    <div>
+                        <div class="d-flex mb-2 gap-1">
+                            <img src="../../assets/Images/Ellipse 195 (1).png" alt="Example Image" style="width: 20px; height: 20px;">
+                            <span class="ft-14 f-muli-bold text-Black">Candidate</span>
+                        </div> 
+    
+                        <div class="d-flex justify-content-between ms-4 mb-2">
+                            <p class="ft-14 f-muli-SemiBold text-Gray w-80">Of course! I have a Bachelor’s degree in Graphic Design with a specialization in User Experience. Over the
+                                past eight years, I’ve worked with several tech companies, focusing on creating intuitive and user-friendly
+                                interfaces for web and mobile applications. I’ve led projects from concept to launch, conducting user
+                                research, wireframing, prototyping, and collaborating closely with cross-functional teams to ensure a
+                                seamless user experience.</p>
+                            <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                        </div>   
+                        
+                    </div>    
+    
+                    <div>
+                        <div class="d-flex mb-2 gap-1">
+                            <img src="../../assets/Images/Ellipse 177.png" alt="Example Image" style="width: 20px; height: 20px;">
+                            <span class="ft-14 f-muli-bold text-Black">HR</span>
+                        </div> 
+    
+                        <div class="d-flex justify-content-between ms-4 mb-2">
+                            <p class="ft-14 f-muli-SemiBold text-Gray w-80">That sounds impressive! we’re definitely looking for someone with hands-on experience in the full UX design
+                                process. Can you share an example of a project where you had to solve a particularly challenging
+                                UX problem?</p>
+                            <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                        </div>     
+                        
+                    </div>      
+                    
+                    <div>
+                        <div class="d-flex mb-2 gap-1">
+                            <img src="../../assets/Images/Ellipse 195 (1).png" alt="Example Image" style="width: 20px; height: 20px;">
+                            <span class="ft-14 f-muli-bold text-Black">Candidate</span>
+                        </div> 
+        
+                        <div class="d-flex justify-content-between ms-4">
+                            <p class="ft-14 f-muli-SemiBold text-Gray w-80">Absolutely. One project that comes to mind is when I was working on a mobile banking app. The challenge
+                                was to simplify the complex process of transferring funds between accounts while ensuring security and
+                                compliance with regulatory requirements. I conducted extensive user research to understand pain points
+                                and user behaviors, which informed the design decisions. Through iterative testing and feedback, we were
+                                able to streamline the process and significantly improve the user experience.</p> 
+                            <span class="ft-14 f-muli-SemiBold text-Gray">Just Now</span>
+                        </div> 
+                        
+                    </div>    
+
+
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+    </div>
+</section> 
+
+</p-dialog>

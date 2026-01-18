@@ -1,0 +1,156 @@
+.Header-logo {
+    display: flex;
+    width:177.85px;
+    height:45.94px;
+  
+    @media (max-width: 935px) {
+      width: 100px;
+      height: 50px;
+    }
+}
+
+.top-header{
+
+    .navbar-toggler .navbar-toggler-icon {
+      display: inline-block;
+      width: 13px;
+      height: 21px;
+      vertical-align: middle;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 20px 27px;
+    }
+    
+    .navbar-light .navbar-toggler-icon {
+      background-image: url(../../assets/Images/download.svg) !important;
+      max-height: 100%;
+      max-width: 100%;
+    }
+  
+    .navbar {
+  
+      .custome-toggle{
+  
+        button {
+          outline: 0;
+          background-color: #FF5D00;
+          border: 1px solid #FF5D00;
+          border-radius: 50px; 
+          height: 35px;
+        }
+    
+        button:focus:not(:focus-visible) {
+          outline: 0;
+          background-color: #FF5D00;
+          border: 1px solid #FF5D00;
+          border-radius: 50px; 
+          height: 35px;
+         
+          .navbar-toggler-icon {
+            display: inline-block;
+            width: 14px;
+            height: 21px;
+            vertical-align: middle;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 20px 27px;
+            color: #ffffff !important;
+          }
+        }
+      }
+  
+  
+      .navbar-toggler:focus {
+        text-decoration: none;
+        outline: 0;
+        box-shadow: none !important;
+      }
+  
+      .nav-link {
+        margin: 0 15px;
+        padding-left: 0;
+        padding-right: 0;
+        position: relative;
+        color: #626262 !important;
+        font-size: calc(11px + 3 * ((100vw - 320px) / (1920 - 320))) !important; 
+        font-family: "Muli SemiBold";
+  
+        @media (max-width: 935px) {
+          margin: 0 7px;
+        }
+  
+        &:after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          width: 70%;
+          margin: 0 auto;
+          height: 2px;
+          transform: scaleX(0);
+          background-color: #FF5D00;
+          transition: transform 0.3s;
+  
+          @media (max-width: 768px) {
+            display: none;
+          }
+        }
+  
+        &:hover {
+          color: #626262;
+  
+          &:after {
+            transform: scaleX(1);
+          }
+        }
+  
+        &.active {
+          color: #626262;
+  
+          &:after {
+            transform: scaleX(1);
+          }
+        }
+      }
+    }
+  }
+  
+  @media screen and (max-width:425px) {
+  
+    .top-header{
+      padding: 11px;
+    }
+    
+  }
+
+.position-child{
+    position: absolute;
+    bottom:15px;
+    left: 13px
+}
+
+.btn-style{
+    height: 50px;
+}
+  
+.border-style{
+    border: 1px solid #CED4DA;
+    border-radius: 3px;
+}
+  
+  // card click event class
+.selected {
+    border: 1px solid #FF5D00 ; /* Red border color */
+}
+  
+.default {
+    border: 1px solid #CED4DA; /* Default border color */
+}
+  
+.custome-container{
+    ul{
+      margin: 0px;
+      padding-left: 1rem;
+    }
+}

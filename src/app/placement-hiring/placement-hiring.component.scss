@@ -1,0 +1,176 @@
+.times {
+    vertical-align: middle;
+    font-size: 11px;
+}
+
+.p-inputtext::placeholder {
+    color: #626262 !important;
+    font-size: calc(11px + 3 * ((100vw - 320px) / (1920 - 320)));
+}
+
+.organization_logo {
+
+    img {
+
+        max-width: 100%;
+        max-height: 100%;
+        height: 64px;
+        width: 190px;
+
+    }
+}
+
+.fa-building {
+    height: 24px;
+    width: 23px;
+    border-radius: 50%;
+    padding: 6px;
+}
+
+@media screen and (max-width:768px) {
+
+    .fa-building {
+        height: 24px;
+        width: 21px;
+        border-radius: 50%;
+        padding: 6px;
+    }
+}
+
+
+// .hierarchical-table-container {
+//     padding: 20px;
+// }
+
+// .draggable-row {
+//     cursor: move;
+//     transition: background-color 0.2s;
+// }
+
+// .draggable-row:hover {
+//     background-color: #f8f9fa;
+// }
+
+// .cdk-drag-preview {
+//     background: white;
+//     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+//     opacity: 0.8;
+// }
+
+// .cdk-drag-placeholder {
+//     opacity: 0.3;
+//     background: #ccc;
+// }
+
+// .cdk-drag-animating {
+//     transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+// }
+
+// .drag-handle {
+//     color: #6c757d;
+// }
+
+// .drag-handle:hover {
+//     color: #495057;
+// }
+
+// ::ng-deep .p-datatable .p-datatable-tbody>tr>td {
+//     padding: 0.75rem;
+// }
+
+
+.hierarchical-table-container {
+    padding: 20px;
+}
+
+.draggable-row {
+    transition: background-color 0.2s;
+}
+
+.draggable-row:hover {
+    background-color: #f8f9fa !important;
+}
+
+.drag-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.drag-handle {
+    cursor: move;
+    color: #6c757d;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.drag-handle:hover {
+    color: #495057;
+}
+
+.item-name {
+    user-select: none;
+    font-weight: 500;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-level {
+    background-color: #e3f2fd;
+    color: #1976d2;
+}
+
+.badge-count {
+    background-color: #f3e5f5;
+    color: #7b1fa2;
+    min-width: 30px;
+    text-align: center;
+}
+
+.badge-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.badge-danger {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.cdk-drag-preview {
+    background: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    opacity: 0.9;
+    padding: 10px;
+    border-radius: 4px;
+    display: table-row;
+}
+
+.cdk-drag-placeholder {
+    opacity: 0.3;
+    background: #e3f2fd;
+}
+
+.cdk-drag-animating {
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+::ng-deep .p-datatable .p-datatable-tbody>tr>td {
+    padding: 0.75rem;
+    vertical-align: middle;
+}
+
+::ng-deep .cdk-drop-list-dragging .cdk-drag {
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+::ng-deep .p-datatable-striped .p-datatable-tbody>tr:nth-child(even) {
+    background: #fafafa;
+}

@@ -1,0 +1,621 @@
+<!-- <div class="hierarchical-table-container">
+  <h2>Hierarchical Key Table with Drag & Drop</h2>
+
+  <p-table
+    [value]="flattenedData"
+    [tableStyle]="{ 'min-width': '50rem' }"
+    styleClass="p-datatable-sm"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 50px"></th>
+        <th>Name</th>
+        <th>Description</th>
+        <th style="width: 100px">Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-item let-rowIndex="rowIndex">
+      <tr
+        cdkDrag
+        [cdkDragData]="item"
+        (cdkDragDropped)="onDrop($event)"
+        class="draggable-row"
+      >
+        <td>
+          <i
+            *ngIf="item.children && item.children.length > 0"
+            [class]="
+              item.expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'
+            "
+            (click)="toggleExpand(item)"
+            style="cursor: pointer"
+          >
+          </i>
+        </td>
+
+        <td [ngStyle]="getIndentStyle(item.level)">
+          <i
+            class="pi pi-bars drag-handle"
+            cdkDragHandle
+            style="margin-right: 8px; cursor: move"
+          ></i>
+          {{ item.name }}
+        </td>
+
+        <td>{{ item.description }}</td>
+
+        <td>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-pencil"
+            class="p-button-text p-button-sm"
+          ></button>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-trash"
+            class="p-button-text p-button-sm p-button-danger"
+          ></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div> -->
+
+<!-- <div class="hierarchical-table-container">
+  <h2>Hierarchical Key Table with Drag & Drop</h2>
+
+  <p-table
+    [value]="flattenedData"
+    [tableStyle]="{ 'min-width': '50rem' }"
+    styleClass="p-datatable-sm"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 50px"></th>
+        <th>Name</th>
+        <th>Description</th>
+        <th style="width: 200px">Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-item let-rowIndex="rowIndex">
+      <tr
+        class="draggable-row"
+        cdkDropList
+        cdkDropListOrientation="vertical"
+        [cdkDropListData]="flattenedData"
+        (cdkDropListDropped)="drop($event)"
+      >
+        <td>
+          <div cdkDrag [cdkDragData]="item">
+            <i
+              *ngIf="item.children && item.children.length > 0"
+              [class]="
+                item.expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'
+              "
+              (click)="toggleExpand(item); $event.stopPropagation()"
+              style="cursor: pointer"
+            >
+            </i>
+          </div>
+        </td>
+
+        <td [ngStyle]="getIndentStyle(item.level)">
+          <div cdkDrag [cdkDragData]="item" class="drag-content">
+            <i class="pi pi-bars drag-handle" cdkDragHandle></i>
+            <span class="item-name">{{ item.name }}</span>
+          </div>
+        </td>
+
+        <td>
+          <div cdkDrag [cdkDragData]="item">
+            {{ item.description }}
+          </div>
+        </td>
+
+        <td>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-arrow-right"
+            class="p-button-text p-button-sm p-button-success"
+            pTooltip="Make Child (Indent)"
+            tooltipPosition="top"
+            (click)="makeChild(item)"
+            [disabled]="rowIndex === 0"
+          ></button>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-arrow-left"
+            class="p-button-text p-button-sm p-button-info"
+            pTooltip="Promote (Outdent)"
+            tooltipPosition="top"
+            (click)="makeParent(item)"
+            [disabled]="item.level === 0"
+          ></button>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-pencil"
+            class="p-button-text p-button-sm"
+            pTooltip="Edit"
+            tooltipPosition="top"
+          ></button>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-trash"
+            class="p-button-text p-button-sm p-button-danger"
+            pTooltip="Delete"
+            tooltipPosition="top"
+          ></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div> -->
+
+<div class="hierarchical-table-container">
+  <h2>Hierarchical Key Table with Drag & Drop</h2>
+
+  <p-table
+    [value]="flattenedData"
+    [tableStyle]="{ 'min-width': '70rem' }"
+    styleClass="p-datatable-sm p-datatable-striped"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 50px"></th>
+        <th style="width: 300px">Name</th>
+        <th style="width: 150px">Employee Count</th>
+        <th style="width: 150px">Status</th>
+        <th style="width: 200px">Modified On</th>
+        <th style="width: 200px">Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-item let-rowIndex="rowIndex">
+      <tr
+        class="draggable-row"
+        cdkDropList
+        cdkDropListOrientation="vertical"
+        [cdkDropListData]="flattenedData"
+        (cdkDropListDropped)="drop($event)"
+      >
+        <td>
+          <div cdkDrag [cdkDragData]="item">
+            <i
+              *ngIf="item.children && item.children.length > 0"
+              [class]="
+                item.expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'
+              "
+              (click)="toggleExpand(item); $event.stopPropagation()"
+              style="cursor: pointer; color: #495057"
+            >
+            </i>
+          </div>
+        </td>
+
+        <td [ngStyle]="getIndentStyle(item.level)">
+          <div cdkDrag [cdkDragData]="item" class="drag-content">
+            <i class="pi pi-bars drag-handle" cdkDragHandle></i>
+            <span class="item-name">{{ item.name }}</span>
+            <span class="badge badge-level">L{{ item.level }}</span>
+          </div>
+        </td>
+
+        <td>
+          <div cdkDrag [cdkDragData]="item">
+            <span class="badge badge-count">{{ item.employeeCount || 0 }}</span>
+          </div>
+        </td>
+
+        <td>
+          <div cdkDrag [cdkDragData]="item">
+            <span
+              [class]="
+                item.isActive ? 'badge badge-success' : 'badge badge-danger'
+              "
+            >
+              {{ item.isActive ? "Active" : "Inactive" }}
+            </span>
+          </div>
+        </td>
+
+        <td>
+          <div cdkDrag [cdkDragData]="item">
+            {{ item.modifiedOn | date : "MMM dd, yyyy HH:mm" }}
+          </div>
+        </td>
+
+        <td>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-arrow-right"
+            class="p-button-text p-button-sm p-button-success"
+            pTooltip="Make Child (Indent)"
+            tooltipPosition="top"
+            (click)="makeChild(item)"
+            [disabled]="rowIndex === 0"
+          ></button>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-arrow-left"
+            class="p-button-text p-button-sm p-button-info"
+            pTooltip="Promote (Outdent)"
+            tooltipPosition="top"
+            (click)="makeParent(item)"
+            [disabled]="item.level === 0"
+          ></button>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-pencil"
+            class="p-button-text p-button-sm"
+            pTooltip="Edit"
+            tooltipPosition="top"
+          ></button>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-trash"
+            class="p-button-text p-button-sm p-button-danger"
+            pTooltip="Delete"
+            tooltipPosition="top"
+          ></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<!-- <section class="bg-lightWhite p-3">
+
+    <div class="d-flex justify-content-end mb-4 mt-3">
+        <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2" (click)="addcompany()">Add Company</button>
+    </div>
+
+    <div class="container-fluid mt-2 br-10 bg-White p-3">
+
+        <div class="input-with-dropdown border h-30 mb-3 br-3">
+            <span class="p-input-icon-left">
+                <i class="pi pi-search"></i>
+            </span>
+            <input pInputText type="text" placeholder="Search by candidate">
+
+            <p-dropdown [options]="JobTitle" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="JobTitle"></p-dropdown>
+            <p-dropdown [options]="location" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar" placeholder="Location"></p-dropdown>
+            <p-dropdown [options]="Date" optionLabel="name" dropdownIcon="bi bi-caret-down-fill"class="serachbar me-2" placeholder="Date"></p-dropdown>
+
+
+            <i class="pi pi-times text-White bg-Orange p-1 br-30 me-2 times"></i>
+
+        </div>
+
+        <div class="table-paginator">
+            <p-table [value]="array1">
+
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="ft-14 text-Black f-muli-bold">
+                            <p-checkbox name="groupname" value="val1" class="me-3"></p-checkbox>Company Name</th>
+                        <th class="ft-14 text-Black f-muli-bold">Company Email</th>
+                        <th class="ft-14 text-Black f-muli-bold">Contact</th>
+                        <th class="ft-14 text-Black f-muli-bold">Location</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-product let-rowData>
+                    <tr>
+                        <td class="ft-14 text-Gray">
+                            <p-checkbox name="groupname" value="val1" class="me-3"></p-checkbox>
+                            <ng-container>
+                                <i class="fa-solid fa-building bg-Orange text-White me-1"></i>
+                            </ng-container>
+                            {{product.CompanyName}}
+                        </td>
+                        <td class="ft-14 texy-Gray">{{product.CompanyEmail}}</td>
+                        <td class="ft-14 text-Gray">{{product.contact}}</td>
+                        <td class="ft-14 text-Gray">{{product.Location}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+
+    </div>
+</section>
+
+<p-dialog position="right"  [(visible)]="addcompanydata" [style]="{ 'width': '50%', 'height': '100%' }"  (onHide)="closeaddcompany()" class="custome-dialog">
+    
+    <ng-template pTemplate="header" class="bg-lightWhite">
+        <div>
+            <span class="ft-14 f-muli-SemiBold text-Gray p-1">Add Company</span>
+        </div>
+    </ng-template>
+
+<section>
+
+    <div class="container-fluid">
+    
+
+        <div class="custome-accordion mb-3 mt-2">
+
+            <div class="d-flex align-items-baseline">
+                <p-button [icon]="activeState[0] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(0)" styleClass="p-button-text" label="Company Information">   
+                </p-button>
+                  
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[0]">
+
+                    <div class="ms-4">
+
+                        
+                        <div class="organization_logo">
+                            <img src="../../assets/Images/Group 4217.png">
+                        </div>
+                        
+                        
+                        <div class="mb-2">
+                            <span class="ft-14 f-muli-bold text-Black">Company Name
+                                <span class="text-Orange">*</span>
+                            </span>
+                            <div class="mb-2">
+                                <input pInputText type="text" placeholder="Aayushi" class="w-100 h-30 br-3">
+                            </div>
+                        </div>
+                       
+
+                        <div class="row mb-1">
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Company Email
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="career@evisionits.com" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <span class="ft-14 f-muli-bold text-Black">Website
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="https://evisionits.com" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                        </div> 
+
+                        <div class="mb-1">
+                            <div class="ft-14 text-Black f-muli-bold">Address
+                                <span class="text-Orange">*</span>
+                            </div>
+                            <div class="mb-4">
+                                <input pInputText type="text" placeholder="208, Siddhraj Zori, Near Sargasan Cross Road," class="w-100 h-30 br-3">
+                            </div>
+                            <div class="mb-2">
+                                <input pInputText type="text" placeholder="Near KH-0, Gandhinagar, Gujarat" class="w-100 h-30 br-3">
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-lg-4">
+                                <span class="ft-14 text-Black f-muli-bold">State</span>
+                                <span class="text-red">*</span>
+                    
+                                <div class="dropdown">
+                                    <p-dropdown [options]="State" placeholder="Gujrat" dropdownIcon="bi bi-caret-down-fill" optionLabel="name" class="customedialog-dropdown"></p-dropdown>
+                                </div>
+        
+                            </div>
+                            <div class="col-lg-4">
+                                <span class="ft-14 text-Black f-muli-bold">City</span>
+                                <span class="text-red">*</span>
+                                <input type="text" class="h-30 br-3 w-100 m-width-100" placeholder="Gandhinagar"
+                                    pInputText />
+                            </div>
+                            <div class="col-lg-4">
+                                <span class="ft-14 text-Black f-muli-bold">Pincode</span>
+                                <span class="text-red">*</span>
+                                <input type="text" class="h-30 br-3 w-100 m-width-100" placeholder="382421" pInputText />
+                            </div>
+                        </div>
+                    </div>
+
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+
+        <div class="custome-accordion mb-3">
+
+            <div class="d-flex align-items-baseline">
+    
+                <p-button [icon]="activeState[1] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(1)" styleClass="p-button-text" label="Introduction"></p-button>
+                  
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[1]">
+
+                    <div class="mb-2 ms-4">
+                        <div class="mb-2">
+                            <span class="ft-14 f-muli-bold text-Black">Company Overview
+                                <span class="text-Orange">*</span>
+                            </span>
+                            <div>
+                                <textarea rows="2" cols="30" placeholder="At Evision IT Solution, we're dedicated to pushing the boundaries of technology and innovation to create a better tomorrow. Founded in 2012 by a team of passionate engineers and entrepreneurs, our company has quickly grown into a leading player in the tech industry." 
+                                class="custome-input-2 br-3" pInputTextarea class="w-100 br-3 p-2"></textarea>
+                            </div>
+                        </div>
+                    </div> 
+                    
+
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+
+
+        <div class="custome-accordion mb-3">
+
+            <div class="d-flex align-items-baseline">
+                <p-button [icon]="activeState[2] ? 'pi pi-minus' : 'pi pi-plus'" (click)="toggle(2)" styleClass="p-button-text" label="Current Job Opening"></p-button>
+                  
+            </div>
+            
+            <p-accordion>
+                <p-accordionTab  [(selected)]="activeState[2]">
+
+                    <div class="mb-2 ms-4">
+                        <div class="row mb-2">
+                            <div class="col-lg-6 col-md-12">
+                                <span class="ft-14 text-Black f-muli-bold mb-2">Job title
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="UX Developer" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-12">
+                                <span class="ft-14 text-Black f-muli-bold mb-2">Location
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="Gandhinagar" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                        </div>
+        
+                        <div class="row mb-2">
+                            <div class="col-lg-6 col-md-12 ">
+                                <span class="ft-14 text-Black f-muli-bold mb-2">Job type
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="Full Time" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-12">
+                                <span class="ft-14 text-Black f-muli-bold mb-2">Schedule
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="Day shift" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                        </div>
+        
+                        <div class="row mb-2">
+                            <div class="col-lg-6 col-md-12">
+                                <span class="ft-14 text-Black f-muli-bold mb-2">No. of people hire this job
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="10"  class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-12">
+                                <span class="ft-14 text-Black f-muli-bold mb-2">Timeline for this job
+                                    <span class="text-Orange">*</span>
+                                </span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="1 to 3 days" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                        </div>
+        
+                        <div class="row mb-2">
+                            <div class="col-lg-6 col-md-12">
+                                <span class="ft-14 text-Black f-muli-bold mb-2">Salary (Per annual)</span>
+                                <div class="mb-2">
+                                    <input pInputText type="text" placeholder="4,10,000" class="w-100 h-30 br-3">
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-12">
+                                <span class="ft-14 text-Black f-muli-bold mb-2">Job Status?</span>
+                                <div class="custome-toggleswitch mb-2">
+                                    <p-inputSwitch [(ngModel)]="checked"></p-inputSwitch>
+                                </div> 
+                            </div>
+                        </div>
+        
+
+                        <div>
+                            <span class="ft-14 text-Gray f-muli-SemiBold">Skills</span>
+                        </div>
+
+                        <div class="d-flex">
+                            <div>
+                                <i class="pi pi-star-fill pi-2xs bg-lightOrange text-Orange p-2 mt-2 br-3"></i>
+                            </div>
+                            <div class="mb-2 d-flex flexcolumn">
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Creative Suite</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Illustrator</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <div>
+                                        <span class="ft-12 f-muli-SemiBold text-Gray me-3">Adobe Photoshop</span>
+                                        <div class="d-flex">
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                            <i class="pi pi-star-fill pi-2xs text-yellow me-1"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <i class="pi pi-times pi-2xs text-Orange times"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+
+    
+
+        <div class="d-flex justify-content-end mb-4 mt-3">
+            <button class="btn btn-custom btn-orange ft-14 f-muli-SemiBold me-2">Save</button>
+            <button class="btn btn-custom btn-gray ft-14 f-muli-SemiBold">Cancel</button>
+        </div>
+
+    </div>
+</section> 
+
+</p-dialog>
+ -->

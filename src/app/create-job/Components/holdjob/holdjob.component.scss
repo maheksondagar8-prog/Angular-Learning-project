@@ -1,0 +1,30 @@
+.visible {
+
+    .show-icon {
+      opacity: 0;
+    }
+  
+    &:hover {
+  
+      .show-icon {
+        opacity: 1;
+      }
+  
+    }
+}
+.Colhidden {
+    display: none !important;
+}
+
+.CustomColDiv{
+  position: absolute;
+  z-index: 14;
+  right: 2%;
+  top: 21%;
+}
+.CustomizeColBtn{
+  background-color: #FF5D00;
+  color: #ffff;
+  padding:3px 6px 3px 6px;
+  border-radius: 2px;
+}

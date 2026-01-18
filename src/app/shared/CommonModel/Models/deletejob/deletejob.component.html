@@ -1,0 +1,28 @@
+<p-dialog [resizable]="false" [modal]="true" [(visible)]="deleteFiledModel" 
+[style]="{  width: 'calc(100vw - 75%)' , height:'auto'}" styleClass="Conformatiom-Poupop" (onHide)="CloseDeleteModel()">
+
+    <ng-template pTemplate="header" class="bg-lightWhite">
+        <span class=" ft-14 f-muli-SemiBold ">Delete Job</span>
+    </ng-template>
+
+    <div>
+
+        <div class=" ft-13 f-muli-SemiBold text-gray mb-2" *ngIf="CheckedValue.length > 0">We found
+            {{CheckedValue.length}} fields. Are you sure you want to delete?
+        </div>
+        <div class=" ft-13 f-muli-SemiBold text-gray mb-2" *ngIf="CheckedValue.length == 0">Are you sure you want to
+                delete ?
+        </div>
+    
+        <div class="gap-2 d-flex justify-content-end ">
+            <button class="btn btn-custom btn-orange btn-small" *ngIf="CheckedValue.length == 0" type="button" (click)="ShowSingleDeleteField()">Delete 
+                <i class="fa fa-spinner fa-spin ml-2" *ngIf="isLoading"></i>
+            </button>
+            <button class="btn btn-custom btn-orange btn-small" *ngIf="CheckedValue.length > 0" type="button" (click)="ShowMultipleDeleteField()">Delete 
+                <i class="fa fa-spinner fa-spin ml-2" *ngIf="isLoading"></i>
+            </button>
+            <button class="btn btn-custom btn-gray btn-small" type="button">Cancel</button>
+        </div>
+    </div>
+  
+</p-dialog>

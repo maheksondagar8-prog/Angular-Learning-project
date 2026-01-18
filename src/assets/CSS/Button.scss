@@ -1,0 +1,208 @@
+.btn-custom {
+    padding: .37rem .75rem;
+    font-size: .8125rem;
+    font-weight: 400;
+    line-height: 1.5;
+    border-radius: .25rem;
+    transition: all .5s ease;
+    background-color: var(--background-color) !important;
+    color: var(--color) !important;
+
+
+    &.btn-small {
+        line-height: 1;
+        padding: 7px 6px;
+        font-size: 12px;
+    }
+
+    &:focus {
+        box-shadow: none;
+    }
+
+    &:focus-visible,
+    &:active {
+        outline: none;
+        background-color: var(--background-color) !important;
+        color: var(--color) !important;
+    }
+
+    &:hover {
+        background-color: var(--hover-background-color) !important;
+        color: var(--hover-color) !important;
+    }
+}
+
+
+
+.btn-orange {
+    --background-color: #{$Orange};
+    --color:#{$White};
+    --hover-background-color: #{$darkOrange};
+    --hover-color:#{ $White};
+}
+
+.btn-gray {
+    --background-color: #{$Gray};
+    --color: #{$White};
+    --hover-background-color: #{$darkestGray};
+    --hover-color:#{$White};
+
+    // --hover-background-color: {$darkestGray};
+    // --hover-color: #{$White};
+}
+
+.btn-soft-orange {
+    --background-color: #{$lightOrange};
+    --color: #{$Orange};
+    --hover-background-color: #{$darkOrange};
+    --hover-color: #{$White};
+}
+
+.btn-white {
+    --background-color: #{$white};
+    --color: #{$Gray};
+    --hover-background-color: #{$lightGray};
+    --hover-color: #{$White};
+    box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.25);
+}
+
+.btn-soft-gray {
+    --background-color: #{$lightGray};
+    --color: #{$Gray};
+    --hover-background-color: #{var(--darkestgray)};
+    --hover-color: #{$White};
+   
+}
+
+.btn-default-custom {
+    --background-color: #{$lightOrange};
+    --color: #{$Gray};
+    --hover-background-color: #{$Orange};
+    --hover-color: #{$White};
+}
+
+.btn-add {
+    padding: 2px 4px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    border-radius: 0.25rem;
+    transition: all 0.5s ease;
+    background-color: var(--background-color) !important;
+    border: 0px;
+    color: var(--color) !important;
+    --background-color: #{$Orange};
+    --color: #{$White};
+    --hover-background-color: #{$darkOrange};
+    --hover-color: #{$White};
+}
+
+.btn-Custom-Footer {
+    width: 100%;
+    padding: 5px;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: all 0.5s ease;
+    background-color: var(--background-color) !important;
+    border: 0px;
+    color: var(--color) !important;
+    --background-color: #{$lightOrange};
+    --color: #{$Gray};
+    --hover-background-color: #{$Orange};
+    --hover-color: #{$White};
+
+    &:hover {
+        background-color: var(--hover-background-color) !important;
+        color: var(--hover-color) !important;
+    }
+}
+
+.btn-outlineOrange {
+    --background-color: #{$White};
+    --color: #{$Orange};
+    border: 1px solid $Orange;
+    --hover-background-color: #{$Orange};
+    --hover-color: #{$White};
+}
+
+// .btnCustom {
+//     letter-spacing: 1px;
+//     display: inline-flex;
+//     justify-content: center;
+//     cursor: pointer;
+//     padding: 6px 15px;
+//     align-items: center;
+//     height: 40px;
+//     border-color: transparent;
+//     &:disabled {
+//         opacity: 0.6;
+//         pointer-events: none;
+//     }
+
+
+//     &.btn-large {
+//         min-width: 200px;
+//     }
+
+//     &.btn-medium {
+//         min-width: 150px;
+//     }
+
+//     &.btn-small {
+//         min-width: 100px;
+//     }
+
+//     &.btnLightOrange {
+//         color: $Orange;
+//         background-color: $lightOrange;
+
+//         &:hover {
+//             background-color: $darkOrange;
+//         }
+//     }
+
+//     &.btnOrange {
+//         color: $White;
+//         background-color: $Orange;
+
+//         &:hover {
+//             background-color: $darkOrange;
+//         }
+//     }
+
+//     &.btnWhite {
+//         color: $Gray;
+//         background-color: $white;
+//         box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.25);
+
+//         &:hover {
+//             background-color: $lightGray;
+//         }
+//     }
+
+//     :focus-visible{
+//         outline: none;
+//     }
+// }
+.btn-w-220 {
+    width: 220px;
+}
+
+// ---Job description components css --
+
+.btn-custome{
+    width:416px;
+    height: 30px;
+    color: $white;
+    border: 1px solid $Orange;
+    background-color: $Orange;
+
+}
+.btn-custome:hover{
+    width:416px;
+    height: 30px;
+    color: $white;
+    border: 1px solid $Orange;
+    background-color:$darkOrange ;
+
+}

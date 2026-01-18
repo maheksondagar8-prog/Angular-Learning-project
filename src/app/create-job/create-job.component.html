@@ -1,0 +1,17 @@
+
+<div class="container-fluid mt-2 br-10 bg-White p-3">
+    <p-tabMenu [model]="items" class="custom-tabView">
+        <ng-template pTemplate="item" let-item let-i="index">
+            <a [routerLink]="item.route" [routerLinkActiveOptions]="{exact: true}" class="p-menuitem-link"
+                routerLinkActive="p-highlight">
+                <div class="d-flex align-items-center">
+                    <span class="mx-2 ft-14 f-muli-SemiBold text-nowrap">{{item.label}}</span>
+                </div>
+            </a>
+        </ng-template>
+    </p-tabMenu>
+</div>
+
+
+
+<router-outlet></router-outlet>

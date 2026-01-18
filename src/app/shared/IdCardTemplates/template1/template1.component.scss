@@ -1,0 +1,21 @@
+.bg-image {
+    background-image: url('/assets/Images/th.jpg');
+    width: 241px;
+    height: 340px;
+    position: relative;
+    background-repeat: no-repeat;
+}
+
+.profile-img {
+    height: 30px;
+    position: absolute;
+    top: 33px;
+    left: 97px;
+    object-fit: contain;
+}
+
+.main-contain{
+    position: absolute;
+    top: 70px;
+    left: 75px;
+}

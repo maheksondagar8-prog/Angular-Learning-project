@@ -1,0 +1,19 @@
+.times {
+    vertical-align: middle;
+    font-size: 11px;
+  }
+
+.visible {
+
+    .show-icon {
+      opacity: 0;
+    }
+  
+    &:hover {
+  
+      .show-icon {
+        opacity: 1;
+      }
+  
+    }
+}

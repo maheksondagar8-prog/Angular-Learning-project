@@ -1,0 +1,105 @@
+
+<p-dialog header="Edit Profile" [modal]="true" [(visible)]="ShowModal" [style]="{ width: 'calc(100vw - 60%)' , height:'100%'}" class="custome-dialog" (onHide)="HideModal()">
+
+    <ng-template pTemplate="header" class="bg-lightWhite">
+        <div class="d-flex gap-2 align-items-center" *ngFor="let item of editCompanydata">{{item.JobName}} </div>
+    </ng-template>
+
+    <ng-template pTemplate="body">
+        <form [formGroup]="editCompanyForm" name="editCompanyForm"  class="p-3" (ngSubmit)="editdatasave()">
+            <!-- <div class="row mb-2">
+                <div class="col-lg-12 mob-col">
+                    <label class="ft-14 f-muli-bold text-black" for="CompanyName">Name
+                        <span class="ft-14 f-muli-bold text-Orange">*</span>
+                    </label>
+                    <input class="ft-14 f-muli-SemiBold custom-input" pInputText id="name" placeholder="Enter Name"
+                        formControlName="name"
+                        [ngClass]="{ 'is-invalid': submitted && f['name'].errors }">
+                    <div *ngIf="submitted && editCompanyForm.controls['name'].errors">
+                        <div *ngIf="submitted && editCompanyForm.controls['name'].errors['pattern']" class="error">
+                            Please enter a valid company name.
+                        </div>
+                        <div *ngIf="submitted && editCompanyForm.controls['name'].errors['required']" class="error">
+                            Company name is required.
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            <!-- <div class="row mb-2">
+                <div class="col-lg-12 mob-col">
+                    <label class="ft-14 f-muli-bold text-black" for="Companyemail">Email
+                        <span class="ft-14 f-muli-bold text-Orange">*</span>
+                    </label>
+                    <input class="ft-14 f-muli-SemiBold custom-input" pInputText id="email" placeholder="Enter Email"
+                        formControlName="email" 
+                        [ngClass]="{ 'is-invalid': submitted && f['email'].errors }">
+                    <div *ngIf="submitted && editCompanyForm.controls['email'].errors">
+                        <div *ngIf="submitted && editCompanyForm.controls['email'].errors['pattern']" class="error">
+                            Please enter a valid email.
+                        </div>
+                        <div *ngIf="submitted && editCompanyForm.controls['email'].errors['required']" class="error">
+                            Email is required.
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+            <div class="w-100 customDaterangepicker">
+                <p-calendar #calendar [showIcon]="true" inputId="icon"
+                    formControlName="leaveDate"  selectionMode="range" 
+                    placeholder="From (DD/MM/YYYY) — To (DD/MM/YYYY)" aria-autocomplete="none"
+                    class="ft-14 f-muli-SemiBold text-gray custome-calendar"
+                   id="leaveDate">
+                </p-calendar>
+                <div class="border my-2 ">
+                    <div class="d-flex gap-1 m-2">
+                        <div class="custom-label">
+                            <span class="ft-14 f-muli-SemiBold">Apply all day</span>
+                        </div>
+                        <div class="w-100" >
+                            <p-dropdown 
+                                class="custom-dropdown"
+                                appendTo="body" panelStyleClass="custom-dropdown" 
+                                formControlName="leaveOption"
+                                closable="false"
+                                dropdownIcon="bi bi-caret-down-fill" placeholder="Field Type"
+                                optionLabel="name" >
+                            </p-dropdown>
+                        </div>
+                    </div>
+                    <div *ngFor="let date of dateRangeList; let i = index"
+                        class="d-flex gap-1 m-2">
+                        <div class="custom-label">
+                            <!-- <span class="ft-12">{{ date | dateUtc| dateTimeConvert :
+                                'dateformat'
+                                }}</span> -->
+                        </div>
+                        <div class="w-100"
+                            [ngClass]="{'disabled': i !== 0 && i !== dateRangeList.length - 1}">
+                            <p-dropdown
+                                class="custom-dropdown"
+                                appendTo="body" [ngModelOptions]="{ standalone: true }"
+                                [ngModel]="selectedOptions[i]"
+                                panelStyleClass="custom-dropdown" closable="false"
+                                dropdownIcon="bi bi-caret-down-fill" placeholder="Field Type"
+                                optionLabel="name" >
+                            </p-dropdown>
+                        </div>
+
+                    </div>
+                    <!-- <button class="f-muli-SemiBold bg-light-orange text-nowrap">
+                        Total {{totalDays}} Day(s)
+                    </button> -->
+                </div>
+            </div>
+
+
+            <p-inputSwitch (onChange)="handleChange($event)" formControlName="switchdata"></p-inputSwitch>
+            <div class="gap-2 d-flex justify-content-end mt-3">
+                <button type="submit" class="btn btn-custom btn-small btn-orange" [disabled]="disabled">
+                    Edit Data </button>
+                <button type="button" class="btn btn-custom btn-small btn-gray" (click)="HideModal()">Cancel</button>
+            </div>
+        </form>
+    </ng-template>
+</p-dialog>
